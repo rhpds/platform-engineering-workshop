@@ -53,7 +53,7 @@ You will progressively build Parasol's IDP using a GitOps-driven approach:
 . **Explore the application platform** -- See the OpenShift capabilities that form the foundation of an internal developer platform
 . **Deploy a Developer Portal** -- Use Argo CD to deploy a minimal instance of Red Hat Developer Hub (based on https://backstage.io/[CNCF's Backstage,window=backstage_docs])
 . **Connect Developer Hub to the platform** -- Add authentication, CI/CD visibility, Kubernetes and JIRA integrations, and OpenShift plugins
-. **Build Context for Agents and Developers** -- Register systems, components, APIs, and documentation in Developer Hub; query them with Lightspeed for Developer Hub via MCP
+. **Build Context for Agents and Developers** -- Register systems, components, APIs, and documentation in Developer Hub; query them with the Intelligent Assistant via MCP
 . **Enable self-service templates** -- Experience the golden path: create secure, compliant, and production-ready applications in minutes with zero YAML
 . **Launch AI-enabled development environments** -- Use OpenShift Dev Spaces to provide developers with standardized, browser-based workspaces with agentic AI coding assistance built-in
 

@@ -202,7 +202,7 @@ NOTE: Both dev and prod environments will show error states until the first buil
 +
 image::self-service/rhdh-topology.png[Production and Development applications in the Topology View, with Development environment Route, Service, and Pod details shown,link=self,window=blank,align="center",width=700,title="Production and Development applications in the Topology View, with Development environment Route, Service, and Pod details shown"]
 
-. In the **Topology** view, open the **Route** for the `parasol-chatbot-dev` application. This is your application running on OpenShift. When you push changes to the `main` branch, the build pipeline runs and the dev application redeploys automatically. It is also a sample app that uses Retrieval-Augmented Generation (RAG), so try asking it a question such as "What's the rental cancellation window?" and it will answer based on real policy data (stored in a file in your source repository for simplicity)
+. In the **Deployment > Topology** view, open the **Route** for the `parasol-chatbot-dev` application. This is your application running on OpenShift. When you push changes to the `main` branch, the build pipeline runs and the dev application redeploys automatically. It is also a sample app that uses Retrieval-Augmented Generation (RAG), so try asking it a question such as "What's the rental cancellation window?" and it will answer based on real policy data (stored in a file in your source repository for simplicity)
 +
 image::self-service/parasol-chatbot-application.png[Parasol chatbot sample application running on OpenShift,link=self,window=blank,align="center",width=700,title=Parasol chatbot application]
 
