@@ -7,10 +7,10 @@ vault:
   name: vault
 
 operator:
-  channel: fast-1.10
+  channel: fast-2.1
   startingCSV: ""
   installPlanApproval: Automatic
-  source: redhat-operators-snapshot
+  source: redhat-operators
   sourceNamespace: openshift-marketplace
 
 argocd:
