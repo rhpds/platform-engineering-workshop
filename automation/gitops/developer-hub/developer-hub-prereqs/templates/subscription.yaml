@@ -8,6 +8,10 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "-2"
 spec:
+  config:
+    env:
+      - name: RELATED_IMAGE_postgresql
+        value: {{ .Values.operator.postgresqlImage | quote }}
   channel: {{ .Values.operator.channel }}
   {{- if .Values.operator.startingCSV }}
   startingCSV: {{ .Values.operator.startingCSV }}

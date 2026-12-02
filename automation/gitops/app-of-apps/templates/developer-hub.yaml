@@ -9,12 +9,9 @@ spec:
   source:
     path: {{ .Values.gitops.basePath }}developer-hub/developer-hub-prereqs
     repoURL: {{ .Values.gitops.repoURL }}
-    targetRevision: {{ .Values.gitops.targetRevision }}
+    targetRevision: {{ .Values.developerHub.targetRevision | default .Values.gitops.targetRevision }}
     helm:
       valuesObject:
-        operator:
-          source: {{ include "app-of-apps.operatorSource" . }}
-          sourceNamespace: openshift-marketplace
         vault:
           namespace: {{ .Values.vault.namespace }}
           name: {{ .Values.vault.name }}
