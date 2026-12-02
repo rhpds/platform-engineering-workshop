@@ -173,7 +173,7 @@ You should see:
 +
 NOTE: If the namespaces are not listed, wait a minute and retry the command. There's a short delay between running the template and Argo CD rolling out the infrastructure. You can speed it up by finding the **infra-app-bootstraps** Application in Argo CD and clicking *Refresh*.
 
-. In Developer Hub, click the **CI** tab to watch the pipeline execution:
+. In Developer Hub, click the **Deployment > Tekton** tab to watch the pipeline execution:
 +
 NOTE: The initial build can take up to 5 minutes to complete.
 +
@@ -192,21 +192,21 @@ Click on the running PipelineRun to view the detailed task execution:
 ** `upload-sbom-to-tpa` -- registers the SBOM with Trusted Profile Analyzer for continuous monitoring
 ** `rollout-restart` -- updates the `dev` environment to use the newly built image
 
-. Click the **CD** tab to verify that build, dev, and prod Applications were registered in Argo CD:
+. Click the **Deployment > Deployment Lifecycle** tab to verify that build, dev, and prod Applications were registered in Argo CD:
 +
 image::self-service/rhdh-cd-pane.png[Argo CD Applications that manage environments as seen in Developer Hub,link=self,window=blank,align="center",width=700,title=Argo CD Applications that manage environments as seen in Developer Hub]
 
-. Click the **Topology** tab to explore the dev environment's deployment:
+. Click the **Deployment > Topology** tab to explore the dev environment's deployment:
 +
 NOTE: Both dev and prod environments will show error states until the first build is complete.
 +
 image::self-service/rhdh-topology.png[Production and Development applications in the Topology View, with Development environment Route, Service, and Pod details shown,link=self,window=blank,align="center",width=700,title="Production and Development applications in the Topology View, with Development environment Route, Service, and Pod details shown"]
 
-. In the **Topology** view, open the **Route** for the `parasol-chatbot-dev` application. This is your application running on OpenShift. When you push changes to the `main` branch, the build pipeline runs and the dev application redeploys automatically. It is also a sample app that uses Retrieval-Augmented Generation (RAG), so try asking it a question such as "What's the rental cancellation window?" and it will answer based on real policy data (stored in a file in your source repository for simplicity)
+. In the **Deployment > Topology** view, open the **Route** for the `parasol-chatbot-dev` application. This is your application running on OpenShift. When you push changes to the `main` branch, the build pipeline runs and the dev application redeploys automatically. It is also a sample app that uses Retrieval-Augmented Generation (RAG), so try asking it a question such as "What's the rental cancellation window?" and it will answer based on real policy data (stored in a file in your source repository for simplicity)
 +
 image::self-service/parasol-chatbot-application.png[Parasol chatbot sample application running on OpenShift,link=self,window=blank,align="center",width=700,title=Parasol chatbot application]
 
-. Return to the **CI** tab in Developer Hub. The build attaches a vulnerability report and lists the detected CVEs (Common Vulnerabilities and Exposures), grouped by severity, alongside the PipelineRun. In this example, we intentionally use older dependencies to illustrate the vulnerability scan in action.
+. Return to the **Deployment > Tekton** tab in Developer Hub. The build attaches a vulnerability report and lists the detected CVEs (Common Vulnerabilities and Exposures), grouped by severity, alongside the PipelineRun. In this example, we intentionally use older dependencies to illustrate the vulnerability scan in action.
 +
 image::self-service/rhdh-ci-vulnerabilities.png[Completed PipelineRun in Developer Hub showing vulnerability counts by severity and the attached report,link=self,window=blank,align="center",width=700,title=Build scan results and vulnerability report in Developer Hub]
 +

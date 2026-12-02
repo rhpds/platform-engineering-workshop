@@ -5,7 +5,7 @@
 
 The workshop is split into multiple independent modules that can be completed in any order. You won't be writing code or hand-crafting YAML -- you will mostly be deploying pre-built configurations and observing the results.
 
-**Want to see results faster?** Modules 3 (GitOps Fundamentals), 4 (Secrets Management), and 5 (Namespace as a Product) provide foundational background knowledge but can be skipped if you are most interested in seeing the platform in action. Jump directly to the Developer Hub modules to experience the unified developer portal, software catalog with AI/agentic integration (MCP, Lightspeed), and self-service templates with automated supply chain security gates (SBOM generation, vulnerability scanning, compliance enforcement).
+**Want to see results faster?** Modules 3 (GitOps Fundamentals), 4 (Secrets Management), and 5 (Namespace as a Product) provide foundational background knowledge but can be skipped if you are most interested in seeing the platform in action. Jump directly to the Developer Hub modules to experience the unified developer portal, software catalog with AI/agentic integration (MCP, Intelligent Assistant), and self-service templates with automated supply chain security gates (SBOM generation, vulnerability scanning, compliance enforcement).
 
 IMPORTANT: Read this page in its entirety to understand the environment and how to use the web terminal. 
 
