@@ -83,8 +83,8 @@
     name: backstage-developer-hub
     namespace: "{{ ocp4_workload_platform_engineering_workshop_developer_hub_namespace }}"
   register: r_developer_hub_deployment
-  retries: 120
-  delay: 15
+  retries: 20
+  delay: 60
   until:
     - r_developer_hub_deployment.resources | default([]) | length == 1
     - r_developer_hub_deployment.resources[0].status.observedGeneration | default(0) >= r_developer_hub_deployment.resources[0].metadata.generation
