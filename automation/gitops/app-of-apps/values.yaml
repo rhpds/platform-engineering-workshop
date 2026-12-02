@@ -14,7 +14,7 @@ catalogSource:
   name: redhat-operators-snapshot
   namespace: openshift-marketplace
   image: quay.io/rhpds/olm_snapshot_redhat_catalog
-  tag: v4.22_2026_10_19
+  tag: v4.22_2026_11_30
   displayName: "Red Hat Operators (Snapshot)"
   publisher: "Red Hat Demo Platform"
   grpcPodConfig:

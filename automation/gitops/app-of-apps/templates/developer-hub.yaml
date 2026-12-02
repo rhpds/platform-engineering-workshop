@@ -12,6 +12,9 @@ spec:
     targetRevision: {{ .Values.gitops.targetRevision }}
     helm:
       valuesObject:
+        operator:
+          source: {{ include "app-of-apps.operatorSource" . }}
+          sourceNamespace: openshift-marketplace
         vault:
           namespace: {{ .Values.vault.namespace }}
           name: {{ .Values.vault.name }}
