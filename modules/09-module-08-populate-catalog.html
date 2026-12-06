@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Module 8: Build Context for Agents and Developers :: Platform Engineering Workshop</title>
+    <link rel="canonical" href="https://rhpds.github.io/platform-engineering-workshop/modules/09-module-08-populate-catalog.html">
+    <link rel="prev" href="08-module-07-configure-sso-plugins.html">
+    <link rel="next" href="10-module-09-self-service-templates.html">
+    <meta name="generator" content="Antora 3.1.15">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700&family=Red+Hat+Mono:wght@400;700&family=Red+Hat+Text:wght@400;700&display=swap">
+    <link rel="stylesheet" href="../_/css/site.css">
+<link rel="icon" href="../_/img/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="../_/img/favicon.ico" type="image/x-icon">
+  </head>
+  <body class="article">
+<a class="skip-link" href="#content">Skip to content</a>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs'; mermaid.initialize({"startOnLoad":true}); </script><header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <span class="navbar-item navbar-logo">
+        <img src="../_/img/logo-demo-platform.svg" alt="Red Hat Demo Platform" class="navbar-logo-img">
+      </span>
+      <a class="navbar-item site-title" target="_blank" href="https://rhpds.github.io/platform-engineering-workshop">Platform Engineering Workshop</a>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="modules" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="index.html" class=" query-params-link">Platform Engineering Workshop</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">Welcome</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="01-details.html">Workshop details</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="00-credentials.html">Credentials and URLs</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="02-module-01-platform-engineering-challenge.html">1. The platform engineering challenge</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="03-module-02-explore-application-platform.html">2. Explore the application platform</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="04-module-03-gitops-fundamentals.html">3. GitOps Fundamentals</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="05-module-04-secrets-management.html">4. Secrets management</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="06-module-05-namespace-as-a-product.html">5. Namespace as a product</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="07-module-06-deploy-developer-hub.html">6. Deploy Developer Hub</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="08-module-07-configure-sso-plugins.html">7. Connect Developer Hub to the platform</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="1">
+    <a class="nav-link" href="09-module-08-populate-catalog.html">8. Build Context for Agents and Developers</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="10-module-09-self-service-templates.html">9. Enable self-service with templates</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="11-module-10-openshift-dev-spaces.html">10. Enable a Cloud IDE for developers</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <span class="title">Platform Engineering Workshop</span>
+      <ul class="versions">
+        <li class="version is-current">
+          <a href="index.html">default</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article" id="content">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="index.html">Platform Engineering Workshop</a></li>
+    <li><a href="09-module-08-populate-catalog.html">8. Build Context for Agents and Developers</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<article class="doc">
+<h1 class="page">Module 8: Build Context for Agents and Developers</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>How often have you needed to find API documentation for a service, or figure out which team owns a particular component, but didn&#8217;t know where to look? Maybe you searched Confluence, asked in Slack, or dug through old Jira tickets. The <strong>software catalog</strong> is the answer&#8201;&#8212;&#8201;for you and your AI agents.</p>
+</div>
+<div class="paragraph">
+<p>Right now, Developer Hub is connected to your platform but the catalog is pretty bare with only the <strong>Parasol Insurance</strong> application used in the prior section. Parasol&#8217;s developers and their agentic coding harnesses can&#8217;t discover services, APIs, or documentation because nobody has registered them yet.</p>
+</div>
+<div class="paragraph">
+<p>In this module, you will register Parasol&#8217;s existing software architecture in the catalog&#8201;&#8212;&#8201;Systems, Components, APIs, Resources, and documentation&#8201;&#8212;&#8201;creating a navigable <strong>map of the entire software landscape for AI agents and humans</strong> and expose it to <strong>agents via Model Context Protocol (MCP)</strong>.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><strong>Skipped the previous modules?</strong> If you didn&#8217;t complete the previous module, you can fast-forward to this module&#8217;s starting state by running:</p>
+</div>
+<div class="listingblock execute">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">cat &lt;&lt;'EOF' | oc apply -f -
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: developer-hub
+  namespace: openshift-gitops
+spec:
+  project: pe-workshop
+  source:
+    repoURL: https://gitlab-gitlab.%openshift_cluster_ingress_domain%/rhdh/ocp-pe-wkshp-rhdh-configs.git
+    targetRevision: main
+    path: overlays/02-sso-plugins
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: rhdh
+  syncPolicy:
+    automated:
+      selfHeal: true
+EOF</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wait for the Application to sync and the Pod to become healthy before continuing:</p>
+</div>
+<div class="listingblock execute">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">oc rollout status deployment/backstage-developer-hub -n rhdh</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>It can take up to 5 minutes for the initial deployment to become ready, as it has to load and configure Developer Hub plugins for the first time.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_learning_objectives"><a class="anchor" href="#_learning_objectives"></a>Learning objectives</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>By the end of this module, you will be able to:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Understand the Backstage entity model (Components, Systems, APIs, Resources, Domains)</p>
+</li>
+<li>
+<p>Visualize system architecture using System Diagrams and relationship graphs</p>
+</li>
+<li>
+<p>Navigate domain documentation (including compliance information) through the catalog</p>
+</li>
+<li>
+<p>Use Lightspeed to query the catalog with natural language, and expose an MCP server</p>
+</li>
+<li>
+<p>Recognize the catalog as both a human-facing portal and a machine-readable knowledge graph for AI agents</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_backstage_entity_model"><a class="anchor" href="#_the_backstage_entity_model"></a>The Backstage entity model</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Before registering entities (like the Parasol Insurance component in the prior module), it&#8217;s worth understanding how the catalog organises information:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Component</strong>&#8201;&#8212;&#8201;A software unit (service, library, website) owned by a team</p>
+</li>
+<li>
+<p><strong>API</strong>&#8201;&#8212;&#8201;An interface exposed by a component (REST, gRPC, event)</p>
+</li>
+<li>
+<p><strong>System</strong>&#8201;&#8212;&#8201;A group of related components that form a product or capability</p>
+</li>
+<li>
+<p><strong>Resource</strong>&#8201;&#8212;&#8201;Infrastructure dependencies (databases, queues, clusters)</p>
+</li>
+<li>
+<p><strong>Domain</strong>&#8201;&#8212;&#8201;A business area that owns systems</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Each entity is defined in a YAML file (commonly named <code>catalog-info.yaml</code>) file that typically lives alongside the source code. The team that owns a component is responsible for maintaining its <code>catalog-info.yaml</code>&#8201;&#8212;&#8201;just like they maintain the code itself. Developer Hub reads these files and builds the catalog graph.</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/populate-catalog/entities-sample.png" target="blank"><img src="_images/populate-catalog/entities-sample.png" alt="Sample Entity relationship diagram from the upstream Backstage Documentation" width="700"></a>
+</div>
+<div class="title">Figure 1. Sample Entity relationship diagram from the Backstage Documentation</div>
+</div>
+<div class="paragraph">
+<p>Not every entity needs a hand-crafted YAML file, though. Providers (registered by plugins) often go further&#8201;&#8212;&#8201;the <a href="https://gitlab-gitlab.%openshift_cluster_ingress_domain%/rhdh/ocp-pe-wkshp-rhdh-configs/-/blob/main/overlays/02-sso-plugins/configmap-app-config-auth.yaml#L50-61" target="gitlab">Keycloak provider you configured</a> automatically generates User and Group entities using data from Keycloak, and CI/CD integrations can surface pipeline and deployment data without any catalog changes at all.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_exercise_1_enable_the_entities_overlay"><a class="anchor" href="#_exercise_1_enable_the_entities_overlay"></a>Exercise 1: Enable the Entities Overlay</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Parasol&#8217;s Platform Team have already used generative AI to map out Entities corresponding to their existing domains, systems, APIs, and components. You will view these files in a moment, but first let&#8217;s get Developer Hub to start ingesting them.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>In the <strong>Argo CD</strong> tab, log in if prompted:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Click <strong>Log in via OpenShift</strong>, select the <strong>developers</strong> identity provider</p>
+</li>
+<li>
+<p>Username: <code>pe1</code></p>
+</li>
+<li>
+<p>Password: <code>{common_password}</code></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Click on your <strong>developer-hub</strong> Application</p>
+</li>
+<li>
+<p>Click <strong>Details</strong>, then <strong>Manifest</strong>, and enable <strong>Edit</strong> mode to change the <strong>Path</strong> to:</p>
+<div class="listingblock copypaste">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">overlays/03-catalog-lightspeed-templates</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Click <strong>Save</strong> and Argo CD will begin syncing the new overlay</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>This overlay adds catalog locations, software templates, RBAC policies, and AI capabilities (Lightspeed with MCP). These additional capabilities will be explored in subsequent sections of this workshop.</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/populate-catalog/argo-manifest.png" target="blank"><img src="_images/populate-catalog/argo-manifest.png" alt="Updating the Developer Hub Application&#8217;s manifest to use a new overlay via Argo CD&#8217;s UI" width="700"></a>
+</div>
+<div class="title">Figure 2. Updating the Developer Hub Application&#8217;s manifest to use a new overlay via Argo CD&#8217;s UI</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_exercise_2_explore_parasols_catalog_entities_repository"><a class="anchor" href="#_exercise_2_explore_parasols_catalog_entities_repository"></a>Exercise 2: Explore Parasol&#8217;s catalog entities repository</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>While Developer Hub is deploying, let&#8217;s take a look at the catalog entity definitions being imported.</p>
+</div>
+<div class="paragraph">
+<p>Parasol&#8217;s catalog of entity definitions isn&#8217;t just for human consumption&#8201;&#8212;&#8201;it was also part of their AI strategy: structured, machine-readable documentation that AI assistants can query programmatically.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Refresh the <strong>GitLab</strong> tab on the right, and open the <strong>parasol/parasol-entities</strong> repository</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/populate-catalog/gitlab-projectslist-entities.png" target="blank"><img src="_images/populate-catalog/gitlab-projectslist-entities.png" alt="The `parasol-entities` repository in GitLab" width="700"></a>
+</div>
+<div class="title">Figure 3. The <code>parasol-entities</code> repository in GitLab</div>
+</div>
+</li>
+<li>
+<p>Open the <a href="https://gitlab-gitlab.%openshift_cluster_ingress_domain%/parasol/parasol-entities/-/blob/main/catalog-index.yaml" target="gitlab">catalog-index.yaml</a> file at the repository root</p>
+<div class="paragraph">
+<p>This is the <strong>catalog index</strong>&#8201;&#8212;&#8201;a specialized Location entity that references all of Parasol&#8217;s architecture definitions in the <code>spec.targets</code> array.</p>
+</div>
+</li>
+<li>
+<p>Explore the <a href="https://gitlab-gitlab.%openshift_cluster_ingress_domain%/parasol/parasol-entities/-/tree/main/techdocs/domains/billing-payments" target="gitlab">techdocs/domains/billing-payments/</a> directory to see how documentation can be stored</p>
+<div class="paragraph">
+<p>This directory contains Markdown documentation for the Billing &amp; Payments domain, including PCI-DSS compliance information you will explore later. While this example stores documentation in a dedicated repository, teams can also store docs alongside their component&#8217;s source code if they prefer.</p>
+</div>
+</li>
+<li>
+<p>Open one of the component files, such as <a href="https://gitlab-gitlab.%openshift_cluster_ingress_domain%/parasol/parasol-entities/-/blob/main/components/parasol-catalog-claims.yaml" target="gitlab">components/parasol-catalog-claims.yaml</a></p>
+<div class="paragraph">
+<p>See how each component specifies its type, lifecycle, owner, system membership, and API dependencies. This metadata is what powers the System Diagrams and relationship graphs you will explore next.</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_exercise_3_explore_the_catalog_in_developer_hub"><a class="anchor" href="#_exercise_3_explore_the_catalog_in_developer_hub"></a>Exercise 3: Explore the catalog in Developer Hub</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Developer Hub is now importing the entity definitions you just explored in GitLab.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>You will need to wait until the new Developer Hub pod has finished rolling out. Use the following command to observe and wait for a successful rollout:</p>
+</div>
+<div class="listingblock execute">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">oc rollout status deployment/backstage-developer-hub -n rhdh</code></pre>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Open the <strong>Developer Hub</strong> tab and click the refresh icon at the top</p>
+</li>
+<li>
+<p>Navigate to the <strong>Catalog</strong> page</p>
+</li>
+<li>
+<p>You should see Parasol&#8217;s entities appearing. Use the <strong>Kind</strong> dropdown filter and select <strong>System</strong> to view system-level entities</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/populate-catalog/catalog-populated.png" target="blank"><img src="_images/populate-catalog/catalog-populated.png" alt="Developer Hub catalog showing System entities" width="700"></a>
+</div>
+<div class="title">Figure 4. The Developer Hub catalog showing System entities</div>
+</div>
+</li>
+<li>
+<p>Click on the <strong>API Gateway System</strong> to open its details page</p>
+</li>
+<li>
+<p>Click the <strong>System Diagram</strong> button (near the top of the page)</p>
+<div class="paragraph">
+<p>This diagram visualizes Parasol&#8217;s software architecture at scale. Each box represents a Component (service), and the lines show API dependencies between them. You are seeing the entity definitions you just imported&#8201;&#8212;&#8201;Domains, Systems, Components, APIs, and Resources&#8201;&#8212;&#8201;rendered as an interactive graph.</p>
+</div>
+<div class="paragraph">
+<p>Notice how the diagram shows:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Components</strong> grouped into their parent System</p>
+</li>
+<li>
+<p><strong>API relationships</strong> showing which services talk to each other</p>
+</li>
+<li>
+<p><strong>Resource dependencies</strong> like databases and message queues</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/populate-catalog/system-diagram.png" target="blank"><img src="_images/populate-catalog/system-diagram.png" alt="Developer Hub showing the API Gateway system diagram" width="700"></a>
+</div>
+<div class="title">Figure 5. Developer Hub showing the API Gateway system diagram</div>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Click <strong>View Graph</strong> (at the bottom right of the diagram)</p>
+<div class="paragraph">
+<p>This opens the full relationship graph with additional depth. You can:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Zoom and pan</strong> to explore the full topology</p>
+</li>
+<li>
+<p><strong>Click nodes</strong> to see entity details</p>
+</li>
+<li>
+<p><strong>Trace dependencies</strong> across multiple levels (e.g., which APIs a component uses, which resources those APIs depend on)</p>
+<div class="paragraph">
+<p>This is the catalog&#8217;s power: it doesn&#8217;t just list services, it models the relationships between them. When a developer asks "what does the Billing service depend on?", the graph shows the answer immediately.</p>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Set <strong>Direction</strong> to left to right and <strong>Max Depth</strong> to 3 to see even more relationships.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/populate-catalog/relationships-graph.png" target="blank"><img src="_images/populate-catalog/relationships-graph.png" alt="The API Gateway System relationships modeled with a depth of 3" width="700"></a>
+</div>
+<div class="title">Figure 6. The API Gateway System relationships modeled with a depth of 3</div>
+</div>
+</li>
+<li>
+<p>Click <strong>Docs</strong> in the left navigation bar, and use the <strong>Filters</strong> to show <strong>All documentation</strong></p>
+</li>
+<li>
+<p>Click on <strong>Billing &amp; Payments</strong> in the documentation index</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/populate-catalog/docs-list.png" target="blank"><img src="_images/populate-catalog/docs-list.png" alt="The TechDocs list in Developer Hub" width="700"></a>
+</div>
+<div class="title">Figure 7. The TechDocs list in Developer Hub</div>
+</div>
+<div class="paragraph">
+<p>You are now viewing domain-level documentation that lives alongside the catalog entities. This includes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Architecture decision records (ADRs)</strong> explaining why the Billing system is structured this way</p>
+</li>
+<li>
+<p><strong>PCI-DSS compliance information</strong> documenting how payment data is handled securely</p>
+</li>
+<li>
+<p><strong>Onboarding guides</strong> for developers joining the Billing team</p>
+<div class="paragraph">
+<p>Notice that this documentation is discoverable through the same interface developers use to find services and APIs. It&#8217;s not buried in Confluence or a wiki&#8201;&#8212;&#8201;it&#8217;s registered in the catalog alongside the code.</p>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_exercise_4_query_the_catalog_with_lightspeed"><a class="anchor" href="#_exercise_4_query_the_catalog_with_lightspeed"></a>Exercise 4: Query the catalog with Lightspeed</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>You&#8217;ve just explored the catalog visually as a human. Now see how AI agents can query the same catalog programmatically via the Model Context Protocol (MCP).</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The overlay you just deployed includes <strong>Lightspeed</strong>&#8201;&#8212;&#8201;an AI assistant integrated into Developer Hub. Lightspeed runs as sidecar containers (llama-stack for LLM inference, lightspeed-core for the service layer) with MCP access to the catalog API.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Open the <strong>Developer Hub</strong> tab and look for the floating <strong>Lightspeed</strong> icon in the bottom-right corner</p>
+</li>
+<li>
+<p>Click the Lightspeed icon to open the chat interface</p>
+</li>
+<li>
+<p>Use the three dots in the top-right of the Lightspeed interface and select <strong>Fullscreen</strong></p>
+</li>
+<li>
+<p>In the chat window, select the <strong>VLLM &gt; qwen3-235b-a22b</strong> model</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/populate-catalog/lightspeed-model.png" target="blank"><img src="_images/populate-catalog/lightspeed-model.png" alt="Lightspeed UI shown with a Qwen3-235B-A22B model selected" width="700"></a>
+</div>
+<div class="title">Figure 8. Lightspeed UI shown with a Qwen3-235B-A22B model selected</div>
+</div>
+</li>
+<li>
+<p>Ask Lightspeed a question about compliance documentation:</p>
+<div class="listingblock copypaste">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">How does Parasol handle PCI compliance? Perhaps we have documentation about billing and payments in the catalog?</code></pre>
+</div>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+Be patient as the model responds. You&#8217;re using a shared model hosted on our internal platform; sometimes it&#8217;s under load.
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Lightspeed uses MCP to query the catalog&#8217;s TechDocs API</p>
+</li>
+<li>
+<p>Retrieves the Billing &amp; Payments documentation you saw in Exercise 2</p>
+</li>
+<li>
+<p>Returns an answer grounded in the actual compliance documentation</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/populate-catalog/lightspeed-docs.png" target="blank"><img src="_images/populate-catalog/lightspeed-docs.png" alt="Lightspeed can read documentation to provide helpful, accurate, answers" width="700"></a>
+</div>
+<div class="title">Figure 9. Lightspeed can read documentation to provide helpful, accurate, answers</div>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Next, ask about system ownership:</p>
+<div class="listingblock copypaste">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">Who should I talk to if I have questions about the API Gateway System?</code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Lightspeed traverses the catalog&#8217;s relationship graph</p>
+</li>
+<li>
+<p>Finds the owning Group and finds an associated Slack channel</p>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+As is the nature of LLMs, responses can vary. Your response is unlikely to match the screenshot below.
+</td>
+</tr>
+</table>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/populate-catalog/lightspeed-teams.png" target="blank"><img src="_images/populate-catalog/lightspeed-teams.png" alt="Lightspeed can determine ownership and generate contact links" width="700"></a>
+</div>
+<div class="title">Figure 10. Lightspeed can determine ownership and generate contact links</div>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Notice how Lightspeed&#8217;s answers reference <strong>real entities</strong> from your catalog, not generic responses</p>
+</li>
+</ol>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><strong>This is the platform engineering multiplier effect in action</strong></p>
+</div>
+<div class="paragraph">
+<p>You built a machine-readable knowledge graph (the catalog). Now:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Humans</strong> can explore it visually (System Diagrams, docs, relationship graphs)</p>
+</li>
+<li>
+<p><strong>AI agents</strong> can query it programmatically (MCP provides structured API access)</p>
+</li>
+<li>
+<p><strong>Both</strong> get authoritative, up-to-date answers from the same source of truth</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The catalog you just mapped isn&#8217;t just documentation&#8201;&#8212;&#8201;it&#8217;s <strong>operational intelligence</strong> accessible to both humans and machines.</p>
+</div>
+<div class="paragraph">
+<p>When a developer asks Lightspeed "How does Parasol handle PCI compliance?", they get the exact same Billing &amp; Payments documentation you saw in Exercise 2&#8201;&#8212;&#8201;retrieved via MCP, not hard-coded responses.</p>
+</div>
+<div class="paragraph">
+<p>This is why investing in catalog quality pays dividends: better human discovery AND better AI-powered assistance, both grounded in the same authoritative source.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_what_changed"><a class="anchor" href="#_what_changed"></a>What changed?</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This <a href="https://gitlab-gitlab.%openshift_cluster_ingress_domain%/rhdh/ocp-pe-wkshp-rhdh-configs/-/tree/main/overlays/03-catalog-lightspeed-templates" target="gitlab">overlay</a> added significant functionality to Developer Hub:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Catalog locations</strong>&#8201;&#8212;&#8201;Parasol&#8217;s architecture entities, example components, and golden-path templates are now imported.</p>
+</li>
+<li>
+<p><strong>Lightspeed AI assistant</strong>&#8201;&#8212;&#8201;An AI assistant powered by a large language model, with access to Red Hat Developer Hub product documentation.</p>
+</li>
+<li>
+<p><strong>MCP capabilites</strong>&#8201;&#8212;&#8201;Agents, like Lightspeed, can now query the catalog API and TechDocs programmatically via Model Context Protocol.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_module_summary"><a class="anchor" href="#_module_summary"></a>Module summary</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Parasol&#8217;s Internal Developer Platform now has a mapped software architecture and an AI assistant that can query it.</p>
+</div>
+<div class="paragraph">
+<p>The software catalog is more than a service registry&#8201;&#8212;&#8201;it&#8217;s a <strong>knowledge graph</strong> that models your entire software landscape. Systems, components, APIs, resources, teams, and documentation are all connected in a queryable structure.</p>
+</div>
+<div class="paragraph">
+<p><strong>For humans</strong>, this means:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Instant discovery</strong>&#8201;&#8212;&#8201;find services, APIs, and docs without filing tickets</p>
+</li>
+<li>
+<p><strong>Visual architecture</strong>&#8201;&#8212;&#8201;understand system dependencies through diagrams</p>
+</li>
+<li>
+<p><strong>Integrated information</strong>&#8201;&#8212;&#8201;CI/CD status, topology, and documentation in one place</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>For AI agents</strong>, this means:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Programmatic access</strong> via MCP to query catalog entities in real-time</p>
+</li>
+<li>
+<p><strong>Contextual answers</strong> grounded in authoritative, up-to-date documentation</p>
+</li>
+<li>
+<p><strong>Relationship traversal</strong> to answer questions like "what depends on this API?" or "which team owns the Billing service?"</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The catalog isn&#8217;t just documentation&#8201;&#8212;&#8201;it&#8217;s <strong>operational intelligence</strong> accessible to both humans and machines.</p>
+</div>
+<div class="paragraph">
+<p><strong>Next steps:</strong></p>
+</div>
+<div class="paragraph">
+<p>In the next module, you will see how developers use golden-path templates to create new applications. These applications implement secure software supply chain practices, use standardized build and deployment manifests, and automatically register themselves in this catalog, continuing the cycle of discoverable, AI-queryable platform intelligence.</p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="08-module-07-configure-sso-plugins.html" class="query-params-link">7. Connect Developer Hub to the platform</a></span>
+  <span class="next"><a href="10-module-09-self-service-templates.html" class="query-params-link">9. Enable self-service with templates</a></span>
+</nav>
+</article>
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>  </div>
+</main>
+</div>
+<footer class="footer">
+  <a href="https://demo.redhat.com" target="_blank" class="poweredBy"><p>Powered by</p><div class="labInfo_poweredBy" style="display: block; width: 260px;"><svg class="labInfo_poweredByLogo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1508.5 178.739"><g fill="#111"><path d="M316.6 63.2v-56H342a21.279 21.279 0 0 1 7.8 1.3 18.111 18.111 0 0 1 5.9 3.5 15.577 15.577 0 0 1 5 11.8 15.051 15.051 0 0 1-3.1 9.5 16.836 16.836 0 0 1-8.4 5.8l12.5 24.1h-9.3l-11.6-23H325v23Zm24.7-48.6H325v18.7h16.3q5.25 0 8.1-2.7a8.7 8.7 0 0 0 2.8-6.6 8.7 8.7 0 0 0-2.8-6.6c-1.8-1.9-4.5-2.8-8.1-2.8ZM364.1 42.8a20.674 20.674 0 0 1 1.6-8.2 20.288 20.288 0 0 1 4.3-6.7 19.92 19.92 0 0 1 6.5-4.5 19.718 19.718 0 0 1 8-1.6 18.463 18.463 0 0 1 7.8 1.6 18.677 18.677 0 0 1 6.2 4.5 20.927 20.927 0 0 1 4.1 6.8 23.2 23.2 0 0 1 1.5 8.4v2.3H372a13.822 13.822 0 0 0 4.6 8.4 13.6 13.6 0 0 0 9.1 3.3 15.553 15.553 0 0 0 5.7-1 12.858 12.858 0 0 0 4.6-2.6l5.1 5a25.983 25.983 0 0 1-7.4 4.1 24.69 24.69 0 0 1-8.4 1.3 21.306 21.306 0 0 1-8.4-1.6 22.763 22.763 0 0 1-6.8-4.4 20.788 20.788 0 0 1-4.5-6.7 23.2 23.2 0 0 1-1.5-8.4Zm20.2-14.2a11.527 11.527 0 0 0-8 3 13.046 13.046 0 0 0-4.2 7.8h24.2a13.091 13.091 0 0 0-4.2-7.8 11.106 11.106 0 0 0-7.8-3ZM443.1 63.2v-3.8a19.448 19.448 0 0 1-5.8 3.3 18.924 18.924 0 0 1-6.7 1.2 19.824 19.824 0 0 1-14.6-6.1 22.268 22.268 0 0 1-4.4-6.7 21.812 21.812 0 0 1 0-16.4A20.534 20.534 0 0 1 416 28a19.335 19.335 0 0 1 6.6-4.5 20.334 20.334 0 0 1 8.2-1.6 20.7 20.7 0 0 1 6.6 1 19.415 19.415 0 0 1 5.7 3V7.2l8-1.8v57.8Zm-25.2-20.4a13.718 13.718 0 0 0 4 10.1 13.45 13.45 0 0 0 9.8 4.1 14.956 14.956 0 0 0 6.4-1.3 15.954 15.954 0 0 0 4.9-3.6V33.6a14.988 14.988 0 0 0-4.9-3.5 15.271 15.271 0 0 0-6.4-1.3 13.423 13.423 0 0 0-9.9 4 13.806 13.806 0 0 0-3.9 10ZM478.1 63.2v-56h8.4v24h29.8v-24h8.4v56h-8.4V38.8h-29.8v24.4ZM547.2 64a16.483 16.483 0 0 1-10.8-3.5 11.037 11.037 0 0 1-4.2-8.9 10.375 10.375 0 0 1 4.7-9.2 20.76 20.76 0 0 1 11.8-3.2 27.841 27.841 0 0 1 5.8.6 27.374 27.374 0 0 1 5.3 1.6v-4.3a8.143 8.143 0 0 0-2.6-6.5 11.452 11.452 0 0 0-7.4-2.2 20.788 20.788 0 0 0-6 .9 34.616 34.616 0 0 0-6.6 2.6l-3-6a54.169 54.169 0 0 1 8.4-3.1 33.18 33.18 0 0 1 8.3-1.1c5.2 0 9.3 1.3 12.2 3.8s4.4 6.1 4.4 10.8v27h-7.8v-3.5a19.441 19.441 0 0 1-5.8 3.2 23.54 23.54 0 0 1-6.7 1Zm-7.3-12.6a5.646 5.646 0 0 0 2.6 4.8 11.193 11.193 0 0 0 6.6 1.8 16.256 16.256 0 0 0 5.9-1 14.449 14.449 0 0 0 4.9-2.9V47a19.778 19.778 0 0 0-4.8-1.8 24.933 24.933 0 0 0-5.7-.6 11.859 11.859 0 0 0-6.8 1.8 5.728 5.728 0 0 0-2.7 5ZM580.6 53.2v-24H572v-6.7h8.6V12.1l7.9-1.9v12.3h12v6.7h-12v22.1a5.94 5.94 0 0 0 1.4 4.4c.9.9 2.5 1.3 4.6 1.3a23.637 23.637 0 0 0 3-.2 10.857 10.857 0 0 0 2.8-.8v6.7a19.28 19.28 0 0 1-3.8.9 27.484 27.484 0 0 1-3.8.3c-3.9 0-7-.9-9-2.8-2-1.7-3.1-4.4-3.1-7.9Z"></path></g><path d="M127 90.2c12.5 0 30.6-2.6 30.6-17.5a12.678 12.678 0 0 0-.3-3.4L149.8 37c-1.7-7.1-3.2-10.3-15.7-16.6-9.7-5-30.8-13.1-37.1-13.1-5.8 0-7.5 7.5-14.4 7.5-6.7 0-11.6-5.6-17.9-5.6-6 0-9.9 4.1-12.9 12.5 0 0-8.4 23.7-9.5 27.2a4.216 4.216 0 0 0-.3 1.9c0 9.2 36.3 39.4 85 39.4Zm32.5-11.4c1.7 8.2 1.7 9.1 1.7 10.1 0 14-15.7 21.8-36.4 21.8-46.8 0-87.7-27.4-87.7-45.5a17.535 17.535 0 0 1 1.5-7.3C21.8 58.8 0 61.8 0 81c0 31.5 74.6 70.3 133.7 70.3 45.3 0 56.7-20.5 56.7-36.6-.1-12.8-11-27.3-30.9-35.9Z" fill="#e00"></path><path d="M159.5 78.8c1.7 8.2 1.7 9.1 1.7 10.1 0 14-15.7 21.8-36.4 21.8-46.8 0-87.7-27.4-87.7-45.5a17.535 17.535 0 0 1 1.5-7.3l3.7-9.1a4.877 4.877 0 0 0-.3 2c0 9.2 36.3 39.4 85 39.4 12.5 0 30.6-2.6 30.6-17.5a12.678 12.678 0 0 0-.3-3.4Z"></path><path d="M253.5 158.7a2.22 2.22 0 0 1-2.2-2.2V2.2a2.2 2.2 0 0 1 4.4 0v154.2a2.242 2.242 0 0 1-2.2 2.3Z" fill="#111"></path><text data-name="Demo Platform" transform="translate(1186 149)" fill="#111" font-size="82" font-family="'RedHatDisplay', 'Overpass', overpass, helvetica, arial, sans-serif" font-weight="700"><tspan x="-877.892" y="0">Demo Platform</tspan></text></svg></div></div>
+</footer>
+<script defer src="../_/js/vendor/clipboard.js"></script>
+<script defer src="../_/js/site.js"></script>
+<script defer src="../_/js/vendor/highlight.js"></script>
+  </body>
+</html>

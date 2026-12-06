@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Module 10: Enable a Cloud IDE for developers :: Platform Engineering Workshop</title>
+    <link rel="canonical" href="https://rhpds.github.io/platform-engineering-workshop/modules/11-module-10-openshift-dev-spaces.html">
+    <link rel="prev" href="10-module-09-self-service-templates.html">
+    <meta name="generator" content="Antora 3.1.15">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700&family=Red+Hat+Mono:wght@400;700&family=Red+Hat+Text:wght@400;700&display=swap">
+    <link rel="stylesheet" href="../_/css/site.css">
+<link rel="icon" href="../_/img/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="../_/img/favicon.ico" type="image/x-icon">
+  </head>
+  <body class="article">
+<a class="skip-link" href="#content">Skip to content</a>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs'; mermaid.initialize({"startOnLoad":true}); </script><header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <span class="navbar-item navbar-logo">
+        <img src="../_/img/logo-demo-platform.svg" alt="Red Hat Demo Platform" class="navbar-logo-img">
+      </span>
+      <a class="navbar-item site-title" target="_blank" href="https://rhpds.github.io/platform-engineering-workshop">Platform Engineering Workshop</a>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="modules" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="index.html" class=" query-params-link">Platform Engineering Workshop</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">Welcome</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="01-details.html">Workshop details</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="00-credentials.html">Credentials and URLs</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="02-module-01-platform-engineering-challenge.html">1. The platform engineering challenge</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="03-module-02-explore-application-platform.html">2. Explore the application platform</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="04-module-03-gitops-fundamentals.html">3. GitOps Fundamentals</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="05-module-04-secrets-management.html">4. Secrets management</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="06-module-05-namespace-as-a-product.html">5. Namespace as a product</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="07-module-06-deploy-developer-hub.html">6. Deploy Developer Hub</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="08-module-07-configure-sso-plugins.html">7. Connect Developer Hub to the platform</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="09-module-08-populate-catalog.html">8. Build Context for Agents and Developers</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="10-module-09-self-service-templates.html">9. Enable self-service with templates</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="1">
+    <a class="nav-link" href="11-module-10-openshift-dev-spaces.html">10. Enable a Cloud IDE for developers</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <span class="title">Platform Engineering Workshop</span>
+      <ul class="versions">
+        <li class="version is-current">
+          <a href="index.html">default</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>    </div>
+  </aside>
+</div>
+<main class="article" id="content">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="index.html">Platform Engineering Workshop</a></li>
+    <li><a href="11-module-10-openshift-dev-spaces.html">10. Enable a Cloud IDE for developers</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<article class="doc">
+<h1 class="page">Module 10: Enable a Cloud IDE for developers</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>In the previous module, you created a new application using a self-service template. The template provided the source repository, build pipeline, and GitOps configuration needed to build and deploy the application on OpenShift when developers push new code. But how do developers configure a development environment to write, test, and debug that code?</p>
+</div>
+<div class="paragraph">
+<p>Let us take the developer experience to another level by enabling developers to provision full development environments, complete with an in-browser IDE based on VS Code, Podman container runtime, testing, debugging, build tools, and agentic AI. Developers can maintain legacy applications, add new features to growing applications, and create greenfield applications, all without having to fight with tools, dependencies, configuration, and resource constraints on their local workstations.</p>
+</div>
+<div class="paragraph">
+<p><a href="https://docs.redhat.com/en/documentation/red_hat_openshift_dev_spaces/3.30" target="dev-spaces-docs">OpenShift Dev Spaces</a> is a full featured Cloud IDE (CDE). It includes a Red Hat supported browser native instance of Code OSS (Visual Studio Code). Browser native VS Code does not make any compromises — your multi-monitor setup is safe, and your extensions are compatible.</p>
+</div>
+<div class="paragraph">
+<p>At the heart of OpenShift Dev Spaces are containerized workspaces defined with a configuration-as-code approach.  Each workspace configuration can be tailored to a specific type of work or even a specific project.  The container images backing workspaces can be managed centrally ensuring that tools, frameworks, and languages are consistent, secure, and up-to-date. OpenShift Dev Spaces moves all of your developer workload into a container based environment running on OpenShift, with access to the cloud scale of OpenShift resources.</p>
+</div>
+<div class="paragraph">
+<p>Empowering developers, and engineers with OpenShift Dev Spaces is like giving teams access to a whole library of virtual workstations, each of which is bespoke engineered for a particular type of work or project.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_learning_objectives"><a class="anchor" href="#_learning_objectives"></a>Learning objectives</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>By the end of this module, you will be able to:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Create an instance of OpenShift Dev Spaces using the CheCluster custom resource</p>
+</li>
+<li>
+<p>Launch a workspace from a git repository</p>
+</li>
+<li>
+<p>Run containers in a secured, rootless environment</p>
+</li>
+<li>
+<p>Code, Build, Debug, and Test applications in a rapid feedback cycle</p>
+</li>
+<li>
+<p>Add guardrails to Dev Spaces to set limits for CPU, Memory, and Storage use</p>
+</li>
+<li>
+<p>Create centrally managed configurations for AI harnesses</p>
+</li>
+<li>
+<p>Embed an AI harness in workspaces</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_exercise_1_review_the_dev_spaces_configuration"><a class="anchor" href="#_exercise_1_review_the_dev_spaces_configuration"></a>Exercise 1: Review the Dev Spaces configuration</h2>
+<div class="sectionbody">
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+This module requires you to log in to GitLab and OpenShift (using the <code>developers</code> IDP). Use username <code>pe1</code> and password <code>{common_password}</code> for both.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Some supporting infrastructure has already been deployed in this OpenShift cluster:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Self-hosted <a href="https://open-vsx.org/" target="open-vsx">OpenVSX</a> server</strong> — preloaded with a curated set of VS Code extensions, ensuring developers only use extensions that have been scanned and approved for enterprise use. Deployed in the <a href="https://console-openshift-console.%openshift_cluster_ingress_domain%/k8s/ns/che-openvsx/core~v1~Pod" target="che-openvsx"><code>che-openvsx</code></a> namespace.</p>
+</li>
+<li>
+<p><strong>Tekton pipelines for building workspace tooling images</strong> — the images that OpenShift Dev Spaces workspaces run can be fully customized with the coding languages, dependencies, frameworks, and other tools needed by development teams. View the <a href="https://console-openshift-console.%openshift_cluster_ingress_domain%/pipelines/ns/workspace-images" target="workspace-image-pipeline">Workspace Images Pipeline</a>.</p>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The image builds rely on the open source <a href="https://cekit.io/" target="cekit">CEKIT</a> project, which allows engineers to use their favorite container build tools without maintaining a fleet of individual Containerfile definitions. View the CEKIT manifests here: <a href="https://gitlab-gitlab.%openshift_cluster_ingress_domain%/rhdh/workspace-images.git" target="gitlab">rhdh/workspace-images</a>.
+</td>
+</tr>
+</table>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A git repository has been pre-created with the Dev Spaces configuration that we will deploy in this module.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Open the <a href="https://gitlab-gitlab.%openshift_cluster_ingress_domain%/rhdh/ocp-pe-wkshp-dev-spaces-config.git" target="gitlab">rhdh/ocp-pe-wkshp-dev-spaces-config</a> GitLab repository.</p>
+</li>
+<li>
+<p>Navigate to the <strong>base/</strong> folder and review the <code>checluster.yaml</code> file — this is used to configure an instance of Red Hat OpenShift Dev Spaces. Note the <em>kustomization.yaml</em> file as well; we will leverage Kustomize to add additional configuration later in this module.</p>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+The <code>checluster.yaml</code> file has inline comments that explain specific sections. Review the comments to gain a better understanding of how the <code>CheCluster</code> custom resource is used to configure Red Hat OpenShift Dev Spaces.
+</td>
+</tr>
+</table>
+</div>
+</li>
+<li>
+<p>Preview the Kustomize output in the terminal using the following commands:</p>
+</li>
+</ol>
+</div>
+<div class="listingblock execute">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">git clone https://gitlab-gitlab.%openshift_cluster_ingress_domain%/rhdh/ocp-pe-wkshp-dev-spaces-config
+oc kustomize ocp-pe-wkshp-dev-spaces-config/base</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The rendered CheCluster could be applied to OpenShift using <code>oc apply -k</code>, but in your case Argo CD will take care of that.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The lab authors use Kustomize to demonstrate progressive enhancement of the Dev Spaces configuration throughout the exercises. Kustomize is not required in your own environment; you can manage and apply the CheCluster configuration using the approach that works best for your team.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_exercise_2_deploy_an_instance_of_openshift_dev_spaces"><a class="anchor" href="#_exercise_2_deploy_an_instance_of_openshift_dev_spaces"></a>Exercise 2: Deploy an instance of OpenShift Dev Spaces</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>In the <strong>Terminal</strong> tab, create the Argo CD Application:</p>
+<div class="listingblock execute">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">cat &lt;&lt;'EOF' | oc apply -f -
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: openshift-dev-spaces
+  namespace: openshift-gitops
+spec:
+  project: pe-workshop
+  source:
+    repoURL: https://gitlab-gitlab.%openshift_cluster_ingress_domain%/rhdh/ocp-pe-wkshp-dev-spaces-config.git
+    targetRevision: main
+    path: base
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: openshift-devspaces
+  syncPolicy:
+    automated:
+      selfHeal: true
+EOF</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Open the <strong>Argo CD</strong> tab. Log in if prompted:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Click <strong>Log in via OpenShift</strong>, select the <strong>developers</strong> identity provider</p>
+</li>
+<li>
+<p>Username: <code>pe1</code></p>
+</li>
+<li>
+<p>Password: <code>{common_password}</code></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Find the <code>openshift-dev-spaces</code> Application and click into it. Watch the sync progress&#8201;&#8212;&#8201;Argo CD will deploy a CheCluster resource.</p>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Do not click the <strong>devspaces</strong> application, which is part of the base cluster configuration for the Dev Spaces operator. That was deployed ahead of time by the workshop infrastructure.
+</td>
+</tr>
+</table>
+</div>
+</li>
+<li>
+<p>The CheCluster resource should have a number of child resources that it manages, including the core Dev Spaces Deployments: devspaces-dashboard, che-gateway, and devspaces.</p>
+</li>
+</ol>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/dev-spaces-argo-app.png" target="blank"><img src="_images/dev-spaces/dev-spaces-argo-app.png" alt="ArgoCD deploying Dev Spaces" width="700"></a>
+</div>
+<div class="title">Figure 1. Dev Spaces: ArgoCD Application</div>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+Wait until all three deployments have completed before proceeding. You will see a green heart on the <code>che-gateway</code>, <code>devspaces</code>, and <code>devspaces-dashboard</code> pods. A blue spinning circle indicates that the pod is still initializing.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_exercise_3_launch_a_workspace_for_parasol_insurance_development"><a class="anchor" href="#_exercise_3_launch_a_workspace_for_parasol_insurance_development"></a>Exercise 3: Launch a workspace for Parasol Insurance development</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Now that we have Dev Spaces installed and running in our cluster, let us launch a workspace.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Click on this link to go to the Git repo for the Parasol Insurance application: <a href="https://gitlab-gitlab.%openshift_cluster_ingress_domain%/parasol/parasol-insurance.git" target="gitlab">parasol/parasol-insurance GitLab repository</a></p>
+</li>
+<li>
+<p>Scroll down to the README.md and note the <code>Developer Workspace</code> contributor badge. Click on that badge to start a new workspace - it&#8217;s a specially formatted link that redirects to OpenShift Dev Spaces to launch a Cloud Development Environment.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/parasol-insurance-readme.png" target="blank"><img src="_images/dev-spaces/parasol-insurance-readme.png" alt="Contributor Badge" width="700"></a>
+</div>
+<div class="title">Figure 2. Dev Spaces: Contributor Badge</div>
+</div>
+<div class="paragraph">
+<p>Now there are going to be a few clicks between here and a running workspace. Most of these clicks are one-time only to request OAuth permissions for OpenShift and GitLab to perform actions on behalf of the developer.</p>
+</div>
+</li>
+<li>
+<p>First, click on <strong>Log in with OpenShift</strong>. Enter your username and password if prompted.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Username: <code>pe1</code></p>
+</li>
+<li>
+<p>Password: <code>{common_password}</code></p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/login-with-openshift.png" target="blank"><img src="_images/dev-spaces/login-with-openshift.png" alt="OpenShift Login" width="350"></a>
+</div>
+<div class="title">Figure 3. Dev Spaces: OpenShift Login</div>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Click the <strong>developers</strong> button in the list of OAuth methods.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/openshift-auth-providers.png" target="blank"><img src="_images/dev-spaces/openshift-auth-providers.png" alt="OpenShift Auth Providers" width="350"></a>
+</div>
+<div class="title">Figure 4. Dev Spaces: OpenShift Auth Providers</div>
+</div>
+</li>
+<li>
+<p>Click <strong>Allow selected permissions</strong>.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/authorize-dev-spaces.png" target="blank"><img src="_images/dev-spaces/authorize-dev-spaces.png" alt="Authorize Dev Spaces" width="350"></a>
+</div>
+<div class="title">Figure 5. Dev Spaces: Authorize Dev Spaces</div>
+</div>
+</li>
+<li>
+<p>Check the box next to <strong>Do not ask me again for other repositories</strong>.</p>
+</li>
+<li>
+<p>Click <strong>Continue</strong>.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/trust-the-workspace-repo.png" target="blank"><img src="_images/dev-spaces/trust-the-workspace-repo.png" alt="Trust Git Repo" width="700"></a>
+</div>
+<div class="title">Figure 6. Dev Spaces: Trust Git Repo</div>
+</div>
+</li>
+<li>
+<p>Log into GitLab if prompted:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Username: <code>pe1</code></p>
+</li>
+<li>
+<p>Password: <code>{common_password}</code></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Click <strong>Authorize devspaces</strong>.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/authorize-gitlab.png" target="blank"><img src="_images/dev-spaces/authorize-gitlab.png" alt="Authorize Dev Spaces in GitLab" width="350"></a>
+</div>
+<div class="title">Figure 7. Dev Spaces: Authorize Dev Spaces in GitLab</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Your workspace is now starting up.</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/workspace-starting.png" target="blank"><img src="_images/dev-spaces/workspace-starting.png" alt="Workspace Startup" width="700"></a>
+</div>
+<div class="title">Figure 8. Dev Spaces: Workspace Startup</div>
+</div>
+<div class="paragraph">
+<p>Once your workspace starts, you will need to tell VS Code that you trust the code authors, and the extension publishers.</p>
+</div>
+<table class="tableblock frame-none grid-none stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/trust-the-code-authors.png" target="blank"><img src="_images/dev-spaces/trust-the-code-authors.png" alt="Trust Code Authors" width="350"></a>
+</div>
+<div class="title">Figure 9. Dev Spaces: Trust Code Authors</div>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/trust-the-publishers.png" target="blank"><img src="_images/dev-spaces/trust-the-publishers.png" alt="Trust Extension Publishers" width="350"></a>
+</div>
+<div class="title">Figure 10. Dev Spaces: Trust Extension Publishers</div>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Look at the left hand vertical nav bar.  You will see extensions automatically being installed.
+</td>
+</tr>
+</table>
+</div>
+<table class="tableblock frame-none grid-none stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/extensions-installing.png" target="blank"><img src="_images/dev-spaces/extensions-installing.png" alt="Extensions Installing" width="350"></a>
+</div>
+<div class="title">Figure 11. Dev Spaces: Extensions Installing</div>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/extensions-installed.png" target="blank"><img src="_images/dev-spaces/extensions-installed.png" alt="Extensions Installed" width="350"></a>
+</div>
+<div class="title">Figure 12. Dev Spaces: Extensions Installed</div>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Your Parasol Insurance workspace is now up and running.  Take a couple of minutes to explore it.</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/parasol-insurance-workspace.png" target="blank"><img src="_images/dev-spaces/parasol-insurance-workspace.png" alt="Parasol Insurance Workspace" width="700"></a>
+</div>
+<div class="title">Figure 13. Dev Spaces: Parasol Insurance Workspace</div>
+</div>
+<div class="paragraph">
+<p>There are two key files that determine your workspace configuration.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><code>devfile.yaml</code> - This is the Dev Spaces workspace configuration file. Its schema is documented at <a href="https://devfile.io" target="devfile_docs">Devfile.io</a></p>
+</li>
+<li>
+<p><code>vscode.code-workspace</code> - This is a standard VS Code workspace configuration file.</p>
+</li>
+</ol>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Because these files are in the git repository along with the source code, the workspace configuration is managed just like the rest of the code. This makes workspaces reusable and sharable. Engineer the workspace once, and the whole team takes advantage. Onboarding new team members goes from days of workstation configuration to a single click of the contributor badge.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+Workspaces also support the cloning of multiple code repositories. You are not limited to a 1:1 code repo to workspace mapping. In a multi-repo configuration, the <code>devfile.yaml</code> and <code>vscode.code-workspace</code> files would live in the "primary" code repository that the workspace is created from. The other code repositories are cloned during workspace creation.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>One of the most compelling features of OpenShift Dev Spaces is that it enables a complete podman based container runtime inside of your workspaces. That&#8217;s right. You can run <code>podman build</code>, <code>podman run</code>, <code>podman compose</code>, and more — all inside of your workspaces, completely rootless, and completely secure.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_exercise_4_verify_nested_container_support"><a class="anchor" href="#_exercise_4_verify_nested_container_support"></a>Exercise 4: Verify nested container support</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Let us verify that containers can run inside of workspaces.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Open a terminal in your workspace.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/terminal.png" target="blank"><img src="_images/dev-spaces/terminal.png" alt="VS Code Terminal" width="700"></a>
+</div>
+<div class="title">Figure 14. Dev Spaces: VS Code Terminal</div>
+</div>
+</li>
+<li>
+<p>In the terminal enter the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">podman run -d --rm --name webserver -p 8080:80 quay.io/libpod/banner</code></pre>
+</div>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/podman-run.png" target="blank"><img src="_images/dev-spaces/podman-run.png" alt="Podman Run" width="700"></a>
+</div>
+<div class="title">Figure 15. Dev Spaces: Podman Run</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+You can ignore the popup in the bottom right of the screen. That is just the workspace acknowledging the detection of a new process on port 8080. We&#8217;ll access that port from the browser in a bit when we run the Parasol Insurance application in live reload mode.
+</td>
+</tr>
+</table>
+</div>
+</li>
+<li>
+<p>Run the following command to query the webserver running in the container you just started:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">curl http://localhost:8080</code></pre>
+</div>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/podman-curl.png" target="blank"><img src="_images/dev-spaces/podman-curl.png" alt="Podman Run" width="700"></a>
+</div>
+<div class="title">Figure 16. Dev Spaces: Podman Run</div>
+</div>
+</li>
+<li>
+<p>Now delete the running container:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">podman kill webserver</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>You just ran a container inside of the container that your workspace is running in on the OpenShift cluster.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_exercise_5_launch_the_parasol_insurance_application_in_live_reload_mode"><a class="anchor" href="#_exercise_5_launch_the_parasol_insurance_application_in_live_reload_mode"></a>Exercise 5: Launch the Parasol Insurance application in live reload mode</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The configuration for the workspace includes test-containers which enable a developer to locally run enough collaborative services to mimic a production runtime. In this case, when we start the application in live reload mode, it will also start a containerized Kafka broker and Postgres database.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Open the Task Manager extension. It is the icon that looks like a small clipboard in the left hand tool column.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/open-task-manager.png" target="blank"><img src="_images/dev-spaces/open-task-manager.png" alt="VS Code Task Manager" width="350"></a>
+</div>
+<div class="title">Figure 17. Dev Spaces: VS Code Task Manager</div>
+</div>
+</li>
+<li>
+<p>Click on the green play button icon to the right of the task named <strong>Start Development mode</strong>. The icon will appear when you hover your mouse over the task name.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/start-live-dev-mode.png" target="blank"><img src="_images/dev-spaces/start-live-dev-mode.png" alt="VS Code Task Manager" width="350"></a>
+</div>
+<div class="title">Figure 18. Dev Spaces: VS Code Task Manager</div>
+</div>
+</li>
+<li>
+<p>You should see the application build and then start running in live reload mode.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/live-dev-mode.png" target="blank"><img src="_images/dev-spaces/live-dev-mode.png" alt="VS Code Live Reload" width="700"></a>
+</div>
+<div class="title">Figure 19. Dev Spaces: VS Code Live Reload</div>
+</div>
+</li>
+<li>
+<p>A dialog box will open in the bottom right of the workspace. Click on <strong>Open in New Tab</strong> to see your development instance of Parasol Insurance.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/open-app.png" target="blank"><img src="_images/dev-spaces/open-app.png" alt="Parasol Insurance" width="700"></a>
+</div>
+<div class="title">Figure 20. Dev Spaces: Parasol Insurance</div>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/parasol-insurance.png" target="blank"><img src="_images/dev-spaces/parasol-insurance.png" alt="Parasol Insurance" width="700"></a>
+</div>
+<div class="title">Figure 21. Dev Spaces: Parasol Insurance</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>To stop live reload mode, hover over the <strong>Start Development mode</strong> task again and click the red stop icon.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_exercise_6_access_the_dev_spaces_dashboard"><a class="anchor" href="#_exercise_6_access_the_dev_spaces_dashboard"></a>Exercise 6: Access the Dev Spaces Dashboard</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>We just launched a workspace directly from the Git repository hosting the source code for our project. Now let us access the user dashboard for Dev Spaces. The dashboard gives developers a UI from which they can manage the full lifecycle of their workspaces.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Open the <strong>OCP Console</strong> tab.</p>
+<div class="paragraph">
+<p>If prompted to log in, select the <strong>developers</strong> option, and log in with your credentials:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Username: <code>pe1</code></p>
+</li>
+<li>
+<p>Password: <code>{common_password}</code></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Click on the icon that looks like 9 small boxes and select <strong>Red Hat OpenShift Dev Spaces</strong> from the drop down menu.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/open-dashboard.png" target="blank"><img src="_images/dev-spaces/open-dashboard.png" alt="Open Dev Spaces Dashboard" width="500"></a>
+</div>
+<div class="title">Figure 22. Dev Spaces: Open Dev Spaces Dashboard</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>You are now in the Dev Spaces dashboard. From here you can manage your workspaces and personalized configuration.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+The same method used above can also be used to access Dev Spaces from Red Hat Developer Hub, if you completed prior modules.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Delete the workspace that we just provisioned. We will provision a new instance later in this module.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Look at the left hand nav, and click on the three dots that will appear when you hover your mouse over <code>parasol-insurance</code>.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/select-workspace-delete-new.png" target="blank"><img src="_images/dev-spaces/select-workspace-delete-new.png" alt="Select Workspace to Delete" width="700"></a>
+</div>
+<div class="title">Figure 23. Dev Spaces: Select Workspace to Delete</div>
+</div>
+</li>
+<li>
+<p>Select <strong>Delete Workspace</strong> from the dropdown.</p>
+</li>
+<li>
+<p>Check the box next to <strong>I understand, this operation cannot be reverted.</strong> and click <strong>Delete</strong>.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/delete-workspace.png" target="blank"><img src="_images/dev-spaces/delete-workspace.png" alt="Delete Workspace" width="500"></a>
+</div>
+<div class="title">Figure 24. Dev Spaces: Delete Workspace</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+Developers can treat workspaces as disposable. They are easy to recreate from the project code, and you just experienced how simple it is. However, note that uncommitted changes will be lost when deleting a workspace.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_exercise_7_add_guardrails_to_developer_workspaces"><a class="anchor" href="#_exercise_7_add_guardrails_to_developer_workspaces"></a>Exercise 7: Add guardrails to developer workspaces</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>We have Dev Spaces installed and have successfully deployed a workspace. In this exercise we will add guardrails to our Dev Spaces configuration to set resource limits on developers, preventing them from consuming too many resources, causing disruption to other users, or wasting compute resources.</p>
+</div>
+<div class="paragraph">
+<p>We are going to configure the following:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Resource Caps for Dev Spaces workspaces</strong> — configured in the CheCluster. This setting will silently replace resource requests or limits defined in the devfile that exceed the specified caps.</p>
+</li>
+<li>
+<p><strong>Resource Defaults for Dev Spaces workspaces</strong> — configured in the CheCluster. This setting will inject default values into workspaces that do not specify the values in the devfile.yaml.</p>
+</li>
+<li>
+<p><strong>ResourceQuotas</strong> — an OpenShift resource that sets total limits on resource consumption in a user&#8217;s Dev Spaces namespace.</p>
+</li>
+<li>
+<p><strong>LimitRanges</strong> — an OpenShift resource that sets container level constraints on resource consumption.</p>
+</li>
+<li>
+<p><strong>Stale Workspace Pruner</strong> — configured in a DevWorkspaceOperatorConfig resource. This setting will delete workspaces that have not been started in a configurable amount of time.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>These new resources are defined in <a href="https://gitlab-gitlab.%openshift_cluster_ingress_domain%/rhdh/ocp-pe-wkshp-dev-spaces-config/-/tree/main/overlays/02-guardrails" target="gitlab">rhdh/ocp-pe-wkshp-dev-spaces-config/overlays/02-guardrails</a>.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>quotas.yaml</code> - Contains an OpenShift Template which defines ResourceQuotas and LimitRanges. The Dev Spaces operator will use the Template to create the resources in each user&#8217;s Dev Spaces namespace that is managed by the operator.</p>
+</li>
+<li>
+<p><code>workspace-pruner.yaml</code> - Defines a DevWorkspaceOperatorConfig which configures the built in workspace pruner. The time is set for 30 days.</p>
+</li>
+<li>
+<p><code>patches/checluster.yaml</code> - Contains a patch for the CheCluster resource which will set the resource caps and defaults.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Now apply the changes to the Dev Spaces configuration:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>In the <strong>Terminal</strong> tab, patch the Argo CD Application:</p>
+<div class="listingblock execute">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">oc patch application openshift-dev-spaces -n openshift-gitops --type merge -p '{"spec":{"source":{"path":"overlays/02-guardrails"}}}'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Switch to the <strong>ArgoCD</strong> tab and note the deployed changes to the <code>openshift-dev-spaces</code> application.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+Click the <strong>Refresh</strong> button if the changes have not applied yet. You should see a "devspaces-user-resource-limits" resource.
+</td>
+</tr>
+</table>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/guardrails-applied.png" target="blank"><img src="_images/dev-spaces/guardrails-applied.png" alt="Apply Dev Spaces Guardrails" width="700"></a>
+</div>
+<div class="title">Figure 25. Dev Spaces: Apply Dev Spaces Guardrails</div>
+</div>
+</li>
+<li>
+<p>Switch to the <strong>OCP Console</strong> tab. In the left hand nav column, expand <strong>Administration</strong>, select <strong>ResourceQuotas</strong>, and from the <strong>Project</strong> dropdown select <strong>pe1-devspaces</strong>.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/view-resource-quotas.png" target="blank"><img src="_images/dev-spaces/view-resource-quotas.png" alt="Resource Quotas" width="700"></a>
+</div>
+<div class="title">Figure 26. Dev Spaces: Resource Quotas</div>
+</div>
+</li>
+<li>
+<p>Click on <strong>devspaces-user-resource-limits</strong> to view the quotas configured on your Dev Spaces namespace.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/resource-quotas.png" target="blank"><img src="_images/dev-spaces/resource-quotas.png" alt="View Dev Spaces Guardrails" width="700"></a>
+</div>
+<div class="title">Figure 27. Dev Spaces: View Dev Spaces Guardrails</div>
+</div>
+</li>
+<li>
+<p>Select <strong>LimitRanges</strong> from the left hand menu just below <strong>ResourceQuotas</strong> to see the limits applied to your namespace.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_exercise_8_enable_an_ai_harness_for_ai_enhanced_development"><a class="anchor" href="#_exercise_8_enable_an_ai_harness_for_ai_enhanced_development"></a>Exercise 8: Enable an AI harness for AI enhanced development</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Parasol Insurance has decided to enable the open source AI agent and coding assistant, <a href="https://devfile.io" target="kilo_code">Kilo Code</a>.</p>
+</div>
+<div class="paragraph">
+<p>We will now provision a centrally managed configuration for Kilo Code. This enables our developers to start using the harness with zero configuration. We will create a ConfigMap in the openshift-devspaces namespace which the operator will distribute to each developer&#8217;s Dev Spaces namespace.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Take a look at the ConfigMap by navigating to the <a href="https://gitlab-gitlab.%openshift_cluster_ingress_domain%/rhdh/ocp-pe-wkshp-dev-spaces-config/-/blob/main/overlays/03-ai-assistant/ai-assistant-cm.yaml" target="gitlab">ai-assistant-cm.yaml</a> in the GitLab repository.</p>
+</li>
+</ol>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The annotations and labels on the ConfigMap are instructions for the Dev Spaces operator that tell it to mount the files defined in the ConfigMap into running workspaces at the path <code>/globalconfig</code>. There is startup logic baked into our workspace image that will inject the URL and API key into the config file and copy it into the appropriate place in the workspace. In this way, Kilo Code is automatically configured for developers to use.</p>
+</div>
+<div class="paragraph">
+<p>This same capability can be used to distribute other global configuration, either mounted as files or injected as environment variables. It can also inject data stored in external secrets. For example, use this capability to distribute a global Maven Settings file that ensures Java dependencies are sourced from a controlled artifact registry rather than from the internet.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Now apply the configuration by updating the ArgoCD application as before:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>In the <strong>Terminal</strong> tab, patch the Argo CD Application:</p>
+<div class="listingblock execute">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">oc patch application openshift-dev-spaces -n openshift-gitops --type merge -p '{"spec":{"source":{"path":"overlays/03-ai-assistant"}}}'</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Switch to the <strong>ArgoCD</strong> tab and note the deployed changes to the <code>openshift-dev-spaces</code> application. You should see a "kilocode-config" resource — click the <strong>Refresh</strong> button if the changes have not applied yet.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/kilo-code-config-applied.png" target="blank"><img src="_images/dev-spaces/kilo-code-config-applied.png" alt="Apply Kilo Code Config" width="700"></a>
+</div>
+<div class="title">Figure 28. Dev Spaces: Apply Kilo Code Config</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_exercise_9_try_the_agent_harness"><a class="anchor" href="#_exercise_9_try_the_agent_harness"></a>Exercise 9: Try the agent harness</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Now that we have the configuration in place for Kilo Code, let us try it out!</p>
+</div>
+<div class="paragraph">
+<p>We are now going to recreate the Parasol Insurance workspace.  But, this time we will create it from the dashboard.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Open the <strong>OCP Console</strong> tab.</p>
+<div class="paragraph">
+<p>If prompted to log in, select the <strong>developers</strong> option, and log in with your credentials:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Username: <code>pe1</code></p>
+</li>
+<li>
+<p>Password: <code>{common_password}</code></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Click on the icon that looks like 9 small boxes and select <strong>Red Hat OpenShift Dev Spaces</strong> from the drop down menu.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/open-dashboard.png" target="blank"><img src="_images/dev-spaces/open-dashboard.png" alt="Open Dev Spaces Dashboard" width="350"></a>
+</div>
+<div class="title">Figure 29. Dev Spaces: Open Dev Spaces Dashboard</div>
+</div>
+</li>
+<li>
+<p>In the dashboard, click on <strong>Create Workspace</strong> in the top left hand nav column.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/create-workspace-menu.png" target="blank"><img src="_images/dev-spaces/create-workspace-menu.png" alt="Create Workspace Menu" width="350"></a>
+</div>
+<div class="title">Figure 30. Dev Spaces: Create Workspace Menu</div>
+</div>
+</li>
+<li>
+<p>In the dialog box titled <strong>Git repo URL</strong> paste the following URL:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">https://gitlab-gitlab.%openshift_cluster_ingress_domain%/parasol/parasol-insurance.git</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Click <strong>Create &amp; Open</strong>.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/create-workspace-from-git-url-new.png" target="blank"><img src="_images/dev-spaces/create-workspace-from-git-url-new.png" alt="Create Workspace" width="700"></a>
+</div>
+<div class="title">Figure 31. Dev Spaces: Create Workspace</div>
+</div>
+<div class="paragraph">
+<p>Your new workspace should launch as before.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+There are not so many clicks this time. That first one was more painful because we had to authorize all of the apps.
+</td>
+</tr>
+</table>
+</div>
+</li>
+<li>
+<p>Once the workspace has started and all of the extensions have installed, you should see a yellow icon for Kilo Code in the top right part of your workspace.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/kilo-code-icon.png" target="blank"><img src="_images/dev-spaces/kilo-code-icon.png" alt="Kilo Code" width="350"></a>
+</div>
+<div class="title">Figure 32. Dev Spaces: Kilo Code</div>
+</div>
+</li>
+<li>
+<p>Click on that icon to activate a session.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/kilo-code-session.png" target="blank"><img src="_images/dev-spaces/kilo-code-session.png" alt="Kilo Code" width="700"></a>
+</div>
+<div class="title">Figure 33. Dev Spaces: Kilo Code</div>
+</div>
+</li>
+<li>
+<p>Enter the following prompt into the dialog box:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">Explain the application that is defined in this project, by analyzing the Java source code, dependencies, and README</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>You should see a response similar to the following image:</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/kilo-code-response.png" target="blank"><img src="_images/dev-spaces/kilo-code-response.png" alt="Kilo Code" width="700"></a>
+</div>
+<div class="title">Figure 34. Dev Spaces: Kilo Code</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Kilo Code also includes a terminal based agent built from OpenCode. Developers who prefer giving agents work through the terminal have that option.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Open a terminal</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/terminal.png" target="blank"><img src="_images/dev-spaces/terminal.png" alt="VS Code Terminal" width="700"></a>
+</div>
+<div class="title">Figure 35. Dev Spaces: VS Code Terminal</div>
+</div>
+</li>
+<li>
+<p>In the terminal type <code>kilo</code> and hit return. The Kilo agent will start.</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/kilo-agent.png" target="blank"><img src="_images/dev-spaces/kilo-agent.png" alt="Kilo Agent" width="700"></a>
+</div>
+<div class="title">Figure 36. Dev Spaces: Kilo Agent</div>
+</div>
+</li>
+<li>
+<p>Enter the same prompt as before into the Kilo session:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">Explain the application that is defined in this project, by analyzing the Java source code, dependencies, and README</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Observe the output:</p>
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="_images/dev-spaces/kilo-agent-response.png" target="blank"><img src="_images/dev-spaces/kilo-agent-response.png" alt="Kilo Agent" width="700"></a>
+</div>
+<div class="title">Figure 37. Dev Spaces: Kilo Agent</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>We have just scratched the surface here. OpenShift Dev Spaces is compatible with many AI harnesses, including VS Code forks that run on your workstation like Kiro, Bob, and Cursor. You can also use terminal based agents like Claude, Codex, OpenCode, and as we just saw, Kilo.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_module_summary"><a class="anchor" href="#_module_summary"></a>Module summary</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>OpenShift Dev Spaces can deliver transformational productivity enhancements for developers and engineers.</p>
+</div>
+<div class="paragraph">
+<p><strong>What the developer experienced:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>One click to launch a workspace that is pre-engineered for work on a specific project</p>
+</li>
+<li>
+<p>Access to a full container runtime</p>
+</li>
+<li>
+<p>Preconfigured AI agents ready to assist</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>What the platform team delivered invisibly:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Self-Service Access to a full featured IDE</strong>&#8201;&#8212;&#8201;no Dockerfiles, no Kubernetes YAML, no pipeline definitions. The <code>build-deployer</code> and <code>app-deployer</code> Helm charts encode the platform team&#8217;s standards.</p>
+</li>
+<li>
+<p><strong>Security by default</strong>&#8201;&#8212;&#8201;every developer gets their own isolated set of workspaces that are prebuilt with access to a curated set of tools and extensions</p>
+</li>
+<li>
+<p><strong>Resource Guardrails</strong>&#8201;&#8212;&#8201;ResourceQuotas, LimitRanges, and centrally managed configuration</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>What this means for Parasol:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Developer Productivity</strong>&#8201;&#8212;&#8201;Developers no longer have to manage the configuration of their local workstation.  Instead, they use preconfigured workspaces that were engineered by the project team using tools made available by the enterprise.</p>
+</li>
+<li>
+<p><strong>Increased Compliance</strong>&#8201;&#8212;&#8201;IDE extensions, Frameworks, Build tools, Dependencies, and Code all running in OpenShift not on local workstations.</p>
+</li>
+<li>
+<p><strong>Easier maintenance</strong>&#8201;&#8212;&#8201;Update the configuration or container images for a workspace once and all users of that workspace config get the change.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>This is another example of the multiplier effect of platform engineering: engineer the workspaces once, enable everyone on the team to run it reliably.</p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="10-module-09-self-service-templates.html" class="query-params-link">9. Enable self-service with templates</a></span>
+</nav>
+</article>
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>  </div>
+</main>
+</div>
+<footer class="footer">
+  <a href="https://demo.redhat.com" target="_blank" class="poweredBy"><p>Powered by</p><div class="labInfo_poweredBy" style="display: block; width: 260px;"><svg class="labInfo_poweredByLogo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1508.5 178.739"><g fill="#111"><path d="M316.6 63.2v-56H342a21.279 21.279 0 0 1 7.8 1.3 18.111 18.111 0 0 1 5.9 3.5 15.577 15.577 0 0 1 5 11.8 15.051 15.051 0 0 1-3.1 9.5 16.836 16.836 0 0 1-8.4 5.8l12.5 24.1h-9.3l-11.6-23H325v23Zm24.7-48.6H325v18.7h16.3q5.25 0 8.1-2.7a8.7 8.7 0 0 0 2.8-6.6 8.7 8.7 0 0 0-2.8-6.6c-1.8-1.9-4.5-2.8-8.1-2.8ZM364.1 42.8a20.674 20.674 0 0 1 1.6-8.2 20.288 20.288 0 0 1 4.3-6.7 19.92 19.92 0 0 1 6.5-4.5 19.718 19.718 0 0 1 8-1.6 18.463 18.463 0 0 1 7.8 1.6 18.677 18.677 0 0 1 6.2 4.5 20.927 20.927 0 0 1 4.1 6.8 23.2 23.2 0 0 1 1.5 8.4v2.3H372a13.822 13.822 0 0 0 4.6 8.4 13.6 13.6 0 0 0 9.1 3.3 15.553 15.553 0 0 0 5.7-1 12.858 12.858 0 0 0 4.6-2.6l5.1 5a25.983 25.983 0 0 1-7.4 4.1 24.69 24.69 0 0 1-8.4 1.3 21.306 21.306 0 0 1-8.4-1.6 22.763 22.763 0 0 1-6.8-4.4 20.788 20.788 0 0 1-4.5-6.7 23.2 23.2 0 0 1-1.5-8.4Zm20.2-14.2a11.527 11.527 0 0 0-8 3 13.046 13.046 0 0 0-4.2 7.8h24.2a13.091 13.091 0 0 0-4.2-7.8 11.106 11.106 0 0 0-7.8-3ZM443.1 63.2v-3.8a19.448 19.448 0 0 1-5.8 3.3 18.924 18.924 0 0 1-6.7 1.2 19.824 19.824 0 0 1-14.6-6.1 22.268 22.268 0 0 1-4.4-6.7 21.812 21.812 0 0 1 0-16.4A20.534 20.534 0 0 1 416 28a19.335 19.335 0 0 1 6.6-4.5 20.334 20.334 0 0 1 8.2-1.6 20.7 20.7 0 0 1 6.6 1 19.415 19.415 0 0 1 5.7 3V7.2l8-1.8v57.8Zm-25.2-20.4a13.718 13.718 0 0 0 4 10.1 13.45 13.45 0 0 0 9.8 4.1 14.956 14.956 0 0 0 6.4-1.3 15.954 15.954 0 0 0 4.9-3.6V33.6a14.988 14.988 0 0 0-4.9-3.5 15.271 15.271 0 0 0-6.4-1.3 13.423 13.423 0 0 0-9.9 4 13.806 13.806 0 0 0-3.9 10ZM478.1 63.2v-56h8.4v24h29.8v-24h8.4v56h-8.4V38.8h-29.8v24.4ZM547.2 64a16.483 16.483 0 0 1-10.8-3.5 11.037 11.037 0 0 1-4.2-8.9 10.375 10.375 0 0 1 4.7-9.2 20.76 20.76 0 0 1 11.8-3.2 27.841 27.841 0 0 1 5.8.6 27.374 27.374 0 0 1 5.3 1.6v-4.3a8.143 8.143 0 0 0-2.6-6.5 11.452 11.452 0 0 0-7.4-2.2 20.788 20.788 0 0 0-6 .9 34.616 34.616 0 0 0-6.6 2.6l-3-6a54.169 54.169 0 0 1 8.4-3.1 33.18 33.18 0 0 1 8.3-1.1c5.2 0 9.3 1.3 12.2 3.8s4.4 6.1 4.4 10.8v27h-7.8v-3.5a19.441 19.441 0 0 1-5.8 3.2 23.54 23.54 0 0 1-6.7 1Zm-7.3-12.6a5.646 5.646 0 0 0 2.6 4.8 11.193 11.193 0 0 0 6.6 1.8 16.256 16.256 0 0 0 5.9-1 14.449 14.449 0 0 0 4.9-2.9V47a19.778 19.778 0 0 0-4.8-1.8 24.933 24.933 0 0 0-5.7-.6 11.859 11.859 0 0 0-6.8 1.8 5.728 5.728 0 0 0-2.7 5ZM580.6 53.2v-24H572v-6.7h8.6V12.1l7.9-1.9v12.3h12v6.7h-12v22.1a5.94 5.94 0 0 0 1.4 4.4c.9.9 2.5 1.3 4.6 1.3a23.637 23.637 0 0 0 3-.2 10.857 10.857 0 0 0 2.8-.8v6.7a19.28 19.28 0 0 1-3.8.9 27.484 27.484 0 0 1-3.8.3c-3.9 0-7-.9-9-2.8-2-1.7-3.1-4.4-3.1-7.9Z"></path></g><path d="M127 90.2c12.5 0 30.6-2.6 30.6-17.5a12.678 12.678 0 0 0-.3-3.4L149.8 37c-1.7-7.1-3.2-10.3-15.7-16.6-9.7-5-30.8-13.1-37.1-13.1-5.8 0-7.5 7.5-14.4 7.5-6.7 0-11.6-5.6-17.9-5.6-6 0-9.9 4.1-12.9 12.5 0 0-8.4 23.7-9.5 27.2a4.216 4.216 0 0 0-.3 1.9c0 9.2 36.3 39.4 85 39.4Zm32.5-11.4c1.7 8.2 1.7 9.1 1.7 10.1 0 14-15.7 21.8-36.4 21.8-46.8 0-87.7-27.4-87.7-45.5a17.535 17.535 0 0 1 1.5-7.3C21.8 58.8 0 61.8 0 81c0 31.5 74.6 70.3 133.7 70.3 45.3 0 56.7-20.5 56.7-36.6-.1-12.8-11-27.3-30.9-35.9Z" fill="#e00"></path><path d="M159.5 78.8c1.7 8.2 1.7 9.1 1.7 10.1 0 14-15.7 21.8-36.4 21.8-46.8 0-87.7-27.4-87.7-45.5a17.535 17.535 0 0 1 1.5-7.3l3.7-9.1a4.877 4.877 0 0 0-.3 2c0 9.2 36.3 39.4 85 39.4 12.5 0 30.6-2.6 30.6-17.5a12.678 12.678 0 0 0-.3-3.4Z"></path><path d="M253.5 158.7a2.22 2.22 0 0 1-2.2-2.2V2.2a2.2 2.2 0 0 1 4.4 0v154.2a2.242 2.242 0 0 1-2.2 2.3Z" fill="#111"></path><text data-name="Demo Platform" transform="translate(1186 149)" fill="#111" font-size="82" font-family="'RedHatDisplay', 'Overpass', overpass, helvetica, arial, sans-serif" font-weight="700"><tspan x="-877.892" y="0">Demo Platform</tspan></text></svg></div></div>
+</footer>
+<script defer src="../_/js/vendor/clipboard.js"></script>
+<script defer src="../_/js/site.js"></script>
+<script defer src="../_/js/vendor/highlight.js"></script>
+  </body>
+</html>
