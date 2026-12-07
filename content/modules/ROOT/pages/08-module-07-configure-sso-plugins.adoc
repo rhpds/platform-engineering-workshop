@@ -226,8 +226,9 @@ TIP: A warning about missing relations will be shown on the Parasol Insurance co
 Click into the parasol-insurance component to explore data provided by the plugins:
 +
 * **Overview tab** -- Shows JIRA issues related to the component (the JIRA integration you just enabled - this uses fake data in this workshop environment)
-* **CI tab** -- Displays recent OpenShift Pipelines (Tekton) runs, including SonarQube scan results for supply chain security
-* **Topology tab** -- Shows running pods and Kubernetes resources
+* **Deployment > Tekton** -- Displays recent OpenShift Pipelines (Tekton) runs, including SonarQube scan results for supply chain security
+* **Deployment > Deployment Lifecycle** -- Shows the component's Argo CD Applications
+* **Deployment > Topology** -- Shows running pods and Kubernetes resources
 * **Kubernetes tab** -- Lists all related Kubernetes objects (Deployments, Services, Routes)
 +
 image::rhdh-integrations/parasol-insurance-topology.png["Parasol Insurance viewed in an OpenShift-styled Topology View",link=self,window=blank,align="center",width=700,title="Parasol Insurance viewed in an OpenShift-styled Topology View"]
@@ -244,7 +245,7 @@ The `catalog-info.yaml` file is a special Backstage entity descriptor that tells
 * **API references** -- which APIs this component provides or consumes
 * **Annotations** -- integration hooks for Kubernetes (`backstage.io/kubernetes-id`), Tekton (`janus-idp.io/tekton`), JIRA (`jira/project-key`), Quay (`quay.io/repository-slug`), and SonarQube (`sonarqube.org/project-key`)
 
-Developer Hub reads these annotations to wire up the CI/CD tab (Tekton pipelines), Topology tab (Kubernetes resources), Overview tab (JIRA issues), and SonarQube scan results you just explored. The component's developers can maintain this file in source control alongside their code, or externally as you will see in the next module.
+Developer Hub reads these annotations to wire up **Deployment > Tekton** (pipeline runs), **Deployment > Topology** (Kubernetes resources), Overview tab (JIRA issues), and SonarQube scan results you just explored. The component's developers can maintain this file in source control alongside their code, or externally as you will see in the next module.
 ====
 
 The integrations you just enabled are defined in two overlay files: https://gitlab-gitlab.{openshift_cluster_ingress_domain}/rhdh/ocp-pe-wkshp-rhdh-configs/-/blob/main/overlays/02-sso-plugins/patches/dynamic-plugins.yaml[dynamic-plugins.yaml,window=gitlab] lists the plugins (Keycloak, GitLab, Argo CD, Kubernetes, Tekton), and https://gitlab-gitlab.{openshift_cluster_ingress_domain}/rhdh/ocp-pe-wkshp-rhdh-configs/-/blob/main/overlays/02-sso-plugins/configmap-app-config-auth.yaml[configmap-app-config-auth.yaml,window=gitlab] contains their configuration (OIDC settings, API endpoints, authentication providers).
