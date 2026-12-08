@@ -1,0 +1,28 @@
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: developer-hub-mcp
+  namespace: {{ include "devspaces-instance.namespace" . }}
+  annotations:
+    {{- include "devspaces-instance.argocd-syncwave" . | nindent 4 }}
+spec:
+  refreshInterval: 5m
+  secretStoreRef:
+    name: vault-secret-store
+    kind: ClusterSecretStore
+  target:
+    name: developer-hub-mcp
+    creationPolicy: Owner
+    template:
+      mergePolicy: Merge
+      metadata:
+        labels:
+          app.kubernetes.io/part-of: che.eclipse.org
+          app.kubernetes.io/component: workspaces-config
+        annotations:
+          controller.devfile.io/mount-as: env
+  data:
+    - secretKey: RHDH_MCP_TOKEN
+      remoteRef:
+        key: secrets/rhdh/mcp-secret
+        property: value

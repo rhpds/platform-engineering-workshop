@@ -16,6 +16,17 @@ data:
       "$schema": "https://opencode.ai/config.json",
       "model": "lite-maas/{{ .Values.aiAssistantModel }}",
       "default_agent": "research",
+      "mcp": {
+        "developer-hub": {
+          "type": "remote",
+          "enabled": true,
+          "url": "https://{{ required "developerHubHost must contain the workshop Developer Hub route hostname" .Values.developerHubHost }}/api/mcp-actions/v1/bedrock",
+          "oauth": false,
+          "headers": {
+            "Authorization": "Bearer {env:RHDH_MCP_TOKEN}"
+          }
+        }
+      },
       "agent": {
         "research": {
           "mode": "primary",

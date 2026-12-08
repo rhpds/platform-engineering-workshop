@@ -3,6 +3,8 @@ fullnameOverride: ""
 
 namespace: ""
 
+developerHubHost: ""
+
 aiAssistantModel: qwen3-235b-a22b
 
 devEnvironments:
