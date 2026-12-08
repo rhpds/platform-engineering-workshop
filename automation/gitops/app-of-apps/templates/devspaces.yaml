@@ -20,6 +20,7 @@ spec:
         devspaces-instance:
           gitlab:
             host: {{ .Values.gitlab.host }}
+          developerHubHost: {{ .Values.developerHub.config.backstage.host | quote }}
           openVSXURL: https://open-vsx-server-{{ .Values.openvsx.namespace }}.{{ .Values.cluster.subdomain }}
 {{ include "app-of-apps.syncPolicy" . | indent 2 }}
 {{- end }}

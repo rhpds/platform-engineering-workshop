@@ -15,6 +15,41 @@ data:
     {
       "$schema": "https://opencode.ai/config.json",
       "model": "lite-maas/{{ .Values.aiAssistantModel }}",
+      "default_agent": "research",
+      "mcp": {
+        "developer-hub": {
+          "type": "remote",
+          "enabled": true,
+          "url": "https://{{ required "developerHubHost must contain the workshop Developer Hub route hostname" .Values.developerHubHost }}/api/mcp-actions/v1/bedrock",
+          "oauth": false,
+          "headers": {
+            "Authorization": "Bearer {env:RHDH_MCP_TOKEN}"
+          }
+        }
+      },
+      "agent": {
+        "research": {
+          "mode": "primary",
+          "description": "Answer workshop questions using repository files, Developer Hub catalog entries and TechDocs.",
+          "prompt": "Start with the source closest to the question: the current repository for implementation, the Developer Hub catalog for ownership and dependencies, and TechDocs for workshop guidance. For TechDocs, fetch-techdocs lists documented catalog entities. Use its tags filter only for known entity metadata tags. For a topic, list candidate entities, then use retrieve-techdocs-content with an entity reference and inspect relevant pages before drawing conclusions. Read the README or a known file first. Narrow searches to relevant directories and terms, and read short excerpts. Use only the tools provided; never install software or ask someone to install a tool on your behalf. If evidence is missing, say what you checked and what remains unknown. Cite file paths, entity references or TechDocs pages in your answer.",
+          "steps": 50,
+          "permission": {
+            "*": "deny",
+            "read": {
+              "*": "allow",
+              "*.env": "deny",
+              "*.env.*": "deny"
+            },
+            "glob": "allow",
+            "grep": "allow",
+            "developer-hub_query-catalog-entities": "allow",
+            "developer-hub_get-catalog-entity": "allow",
+            "developer-hub_get-catalog-model-description": "allow",
+            "developer-hub_fetch-techdocs": "allow",
+            "developer-hub_retrieve-techdocs-content": "allow"
+          }
+        }
+      },
       "provider": {
         "lite-maas": {
           "npm": "@ai-sdk/openai-compatible",
