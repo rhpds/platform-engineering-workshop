@@ -39,7 +39,6 @@ image::explore-the-platform/operators-list.png[Red Hat Operators list in the Ope
 . Note the other operators present on the cluster. These provide additional platform capabilities:
 +
 * **Red Hat Quay** -- Container image registry
-* **External Secrets Operator** -- Syncs secrets from Vault to Kubernetes
 * **Streams for Apache Kafka** -- Deploy and manage Apache Kafka clusters
 
 === Verify
@@ -62,6 +61,7 @@ image::explore-the-platform/argocd-apps.png[Application configurations in the Ar
 +
 * `app-of-apps` -- The parent Application
 * `gitlab`, `keycloak`, `vault`, `quay` -- Supporting services
+* `external-secrets` -- Argo CD deploys the External Secrets Operator from a Helm chart. It syncs secrets from Vault to Kubernetes.
 * `developer-hub-prereqs` -- The Developer Hub operator subscription
 
 . Search for `app-of-apps`, then click the **`app-of-apps`** to see the dependency graph. This shows how all of the workshop's underlying infrastructure components are orchestrated for you.

@@ -182,7 +182,7 @@ NOTE: The initial build can take up to 5 minutes to complete.
 +
 image::self-service/rhdh-ci-run.png[Tekton PipelineRun as seen in Developer Hub,link=self,window=blank,align="center",width=700,title=Tekton PipelineRun as seen in Developer Hub]
 +
-Click on the running PipelineRun to view the detailed task execution:
+Click the arrow to the left of the PipelineRun row to expand it and see the status of each task:
 +
 ** `maven-build` -- compiles the application
 ** `sonar-scan` -- static code analysis for vulnerabilities
@@ -191,6 +191,8 @@ Click on the running PipelineRun to view the detailed task execution:
 ** `acs-image-check` -- enforces security policy gates
 ** `upload-sbom-to-tpa` -- registers the SBOM with Trusted Profile Analyzer for continuous monitoring
 ** `rollout-restart` -- updates the `dev` environment to use the newly built image
++
+Keep the PipelineRun expanded and wait for `rollout-restart` to finish and the PipelineRun to show **Succeeded** before moving on.
 
 . Click the **CD** tab to verify that build, dev, and prod Applications were registered in Argo CD:
 +
