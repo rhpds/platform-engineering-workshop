@@ -98,9 +98,16 @@ These are pre-staged as comments in the overlay you applied in the previous modu
 +
 NOTE: The `pluginConfig` block on the frontend plugin adds the **Administration** entry to the sidebar. Without it the plugin loads but the dashboard is not accessible from the navigation.
 
-. Click **Commit changes**. Argo CD detects the change automatically and begins syncing -- the same GitOps flow you have used throughout this workshop.
+. Click **Commit changes**. Argo CD detects the change automatically and syncs the updated ConfigMap to the cluster.
 
-. Wait for the Developer Hub Pod to roll out the updated plugin configuration:
+. Trigger a rollout restart so Developer Hub picks up the new plugin configuration:
++
+[source,bash,role="execute",subs="attributes+"]
+----
+oc rollout restart deployment/backstage-developer-hub -n rhdh
+----
+
+. Wait for the rollout to complete:
 +
 [source,bash,role="execute",subs="attributes+"]
 ----
@@ -145,7 +152,16 @@ The Scorecard plugin changes this. It aggregates quality metrics from platform t
         disabled: false
 ----
 
-. Click **Commit changes** and wait for Developer Hub to roll out:
+. Click **Commit changes**. Argo CD syncs the updated ConfigMap to the cluster.
+
+. Trigger a rollout restart:
++
+[source,bash,role="execute",subs="attributes+"]
+----
+oc rollout restart deployment/backstage-developer-hub -n rhdh
+----
+
+. Wait for the rollout to complete:
 +
 [source,bash,role="execute",subs="attributes+"]
 ----
