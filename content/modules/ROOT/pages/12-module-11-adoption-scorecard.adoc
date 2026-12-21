@@ -74,29 +74,18 @@ These are pre-staged as comments in the overlay you applied in the previous modu
 
 . Open https://gitlab-gitlab.{openshift_cluster_ingress_domain}/rhdh/ocp-pe-wkshp-rhdh-configs/-/blob/main/overlays/03-catalog-lightspeed-templates/patches/dynamic-plugins.yaml[overlays/03-catalog-lightspeed-templates/patches/dynamic-plugins.yaml,window=gitlab] and click the **Edit** (pencil) icon
 
-. Find the `# Adoption Insights` section near the bottom of the plugins list and remove the `#` characters from all lines so they read:
+. Find the `# Adoption Insights` section near the bottom of the plugins list and remove the `#` characters from the three plugin entries so they read:
 +
 [source,yaml]
 ----
       # Adoption Insights
       - package: ./dynamic-plugins/dist/red-hat-developer-hub-backstage-plugin-adoption-insights
         disabled: false
-        pluginConfig:
-          dynamicPlugins:
-            frontend:
-              default.main-menu-items:
-                menuItems:
-                  default.admin:
-                    title: Administration
-                    icon: admin
-                    priority: 10
       - package: ./dynamic-plugins/dist/red-hat-developer-hub-backstage-plugin-adoption-insights-backend-dynamic
         disabled: false
       - package: ./dynamic-plugins/dist/red-hat-developer-hub-backstage-plugin-analytics-module-adoption-insights-dynamic
         disabled: false
 ----
-+
-NOTE: The `pluginConfig` block on the frontend plugin adds the **Administration** entry to the sidebar. Without it the plugin loads but the dashboard is not accessible from the navigation.
 
 . Click **Commit changes**. Argo CD detects the change automatically and syncs the updated ConfigMap to the cluster.
 
