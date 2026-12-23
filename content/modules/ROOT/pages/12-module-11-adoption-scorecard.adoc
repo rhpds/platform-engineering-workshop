@@ -34,7 +34,7 @@ graph TB
 
 By the end of this module, you will be able to:
 
-* Enable the Adoption Insights plugin by modifying an existing overlay
+* Enable the Administration sidebar so platform engineers can access the Adoption Insights dashboard
 * Interpret portal usage metrics to understand developer adoption of the platform
 * Enable the Scorecard plugin to surface SonarQube quality metrics per catalog entity
 * View entity scorecards to identify gaps in platform standards compliance
@@ -42,49 +42,33 @@ By the end of this module, you will be able to:
 :overlay-path: overlays/03-catalog-lightspeed-templates
 include::partial$skip-ahead.adoc[]
 
-== Exercise 1: Enable Adoption Insights
+== Exercise 1: Enable the Administration sidebar
 
-The Adoption Insights plugin collects portal usage events and stores them in the Developer Hub PostgreSQL database -- no additional infrastructure is needed. It tracks four categories of activity:
+The Adoption Insights plugin is shipped with Red Hat Developer Hub and enabled by default. It collects portal usage events and stores them in the Developer Hub PostgreSQL database -- no additional infrastructure is needed. It tracks four categories of activity:
 
 * **Visits** -- portal page views over time, broken down by page type
 * **Searches** -- catalog search terms, revealing what developers are looking for
 * **Scaffolder** -- which golden-path templates developers are running and how often
 * **TechDocs** -- which documentation pages are being read
 
-Three plugin packages work together to deliver this:
-
-[cols="1,2",options="header"]
-|===
-|Package
-|Role
-
-|`adoption-insights`
-|Frontend dashboard displayed in the Administration section
-
-|`adoption-insights-backend-dynamic`
-|Backend that receives and stores usage events in PostgreSQL
-
-|`analytics-module-adoption-insights-dynamic`
-|Bridges the Backstage analytics API to the backend -- without this, the backend receives no data
-|===
-
-These are pre-staged as comments in the overlay you applied in the previous module. You will uncomment them to enable the plugins without switching overlays.
+The plugin dashboard lives inside the **Administration** sidebar section. That section is hidden by default in this workshop environment and is only shown to platform engineers (RBAC admins). You will enable it by uncommenting a single configuration block.
 
 . Open the **GitLab** tab and navigate to *rhdh/ocp-pe-wkshp-rhdh-configs*
 
 . Open https://gitlab-gitlab.{openshift_cluster_ingress_domain}/rhdh/ocp-pe-wkshp-rhdh-configs/-/blob/main/overlays/03-catalog-lightspeed-templates/patches/dynamic-plugins.yaml[overlays/03-catalog-lightspeed-templates/patches/dynamic-plugins.yaml,window=gitlab] and click the **Edit** (pencil) icon
 
-. Find the `# Adoption Insights` section near the bottom of the plugins list and remove the `#` characters from the three plugin entries so they read:
+. Find the `global-header` plugin entry and locate the commented `default.admin` block inside the `default.main-menu-items` section. Remove the `#` characters so it reads:
 +
 [source,yaml]
 ----
-      # Adoption Insights
-      - package: ./dynamic-plugins/dist/red-hat-developer-hub-backstage-plugin-adoption-insights
-        disabled: false
-      - package: ./dynamic-plugins/dist/red-hat-developer-hub-backstage-plugin-adoption-insights-backend-dynamic
-        disabled: false
-      - package: ./dynamic-plugins/dist/red-hat-developer-hub-backstage-plugin-analytics-module-adoption-insights-dynamic
-        disabled: false
+              default.main-menu-items:
+                menuItems:
+                  default.create:
+                    title: ''
+                  default.admin:
+                    title: Administration
+                    icon: admin
+                    priority: 10
 ----
 
 . Click **Commit changes**. Argo CD detects the change automatically and syncs the updated ConfigMap to the cluster.
