@@ -133,6 +133,15 @@ The Scorecard plugin changes this. It aggregates quality metrics from platform t
 
 . Click **Commit changes**. Argo CD syncs the updated ConfigMap to the cluster.
 
+. Verify the Scorecard plugins are enabled in the dynamic plugins ConfigMap before restarting:
++
+[source,bash,role="execute",subs="attributes+"]
+----
+oc get configmap backstage-dynamic-plugins-rhdh -n rhdh -o yaml | grep -A1 scorecard
+----
++
+You should see three `scorecard` entries each followed by `disabled: false`. If the ConfigMap has not updated yet, wait a few seconds and re-run the command.
+
 . Trigger a rollout restart:
 +
 [source,bash,role="execute",subs="attributes+"]
