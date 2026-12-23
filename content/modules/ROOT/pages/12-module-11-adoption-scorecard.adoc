@@ -180,7 +180,7 @@ You should see code quality metrics pulled from the SonarQube instance running i
 
 No configuration changes are needed for this exercise. You will explore how the Scorecard data looks across multiple entities and how the platform team uses it.
 
-. Navigate to other catalog entities such as `parasol-store` and `parasol-store-api` and open their **Scorecard** tab. Compare the code quality metrics across components -- this gives the platform team an instant view of which services have quality debt without querying SonarQube directly.
+. Navigate back to the **parasol-insurance** component and explore the metrics shown on the **Scorecard** tab. This gives the platform team a view of quality debt for the service without querying SonarQube directly.
 
 . Navigate to the Developer Hub **homepage**. Look for the scorecard aggregate card showing quality health across all catalog entities.
 +
