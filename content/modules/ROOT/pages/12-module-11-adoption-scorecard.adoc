@@ -44,12 +44,15 @@ include::partial$skip-ahead.adoc[]
 
 == Exercise 1: Access the Adoption Insights dashboard
 
-The Adoption Insights plugin is shipped with Red Hat Developer Hub and enabled by default. It collects portal usage events and stores them in the Developer Hub PostgreSQL database -- no additional infrastructure is needed. It tracks four categories of activity:
+The Adoption Insights plugin is shipped with Red Hat Developer Hub and enabled by default. It collects portal usage events and stores them in the Developer Hub PostgreSQL database -- no additional infrastructure is needed. The dashboard surfaces the following metrics:
 
-* **Visits** -- portal page views over time, broken down by page type
-* **Searches** -- catalog search terms, revealing what developers are looking for
-* **Scaffolder** -- which golden-path templates developers are running and how often
-* **TechDocs** -- which documentation pages are being read
+* **Active users** -- number of users actively engaging with the portal in the selected time range
+* **Total users** -- total number of registered users in the portal
+* **Top templates** -- which golden-path templates developers are running most often
+* **Top catalog entities** -- the catalog components, APIs, and resources developers visit most
+* **All plugins** -- usage breakdown across installed plugins
+* **Top TechDocs** -- the documentation pages being read most frequently
+* **Top searches** -- the search terms developers use most, including searches with no results
 
 The plugin dashboard lives inside the **Administration** sidebar section. That section is hidden by default in this workshop environment and is only shown to platform engineers (RBAC admins). You will enable it by uncommenting a single configuration block.
 
@@ -95,12 +98,15 @@ NOTE: Adoption Insights is only visible to platform engineers. If you are logged
 +
 image::adoption-scorecard/adoption-insights-dashboard.png[Adoption Insights dashboard showing portal usage metrics,link=self,window=blank,align="center",width=700,title="Adoption Insights: portal usage analytics for the platform team"]
 
-. Explore the four metric panels:
+. Explore the dashboard metrics:
 +
 * Navigate to several catalog entities, run a search, and open a TechDocs page to generate events, then refresh the dashboard to see your activity appear
-* **Searches** -- look for search terms with no results. These reveal gaps in the catalog: things developers expect to find but cannot
-* **Scaffolder** -- template run counts validate that your golden-path investment is being used. Low counts signal a discoverability or friction problem
-* **TechDocs** -- documentation read counts show which pages deliver value and which are overlooked
+* **Active users / Total users** -- compare these two numbers to gauge how much of your user base is actually engaging with the portal
+* **Top templates** -- low run counts signal a discoverability or friction problem with your golden-path templates
+* **Top catalog entities** -- see which components and APIs developers reference most; entities with zero visits may be miscatalogued or undiscoverable
+* **All plugins** -- identify which plugins get the most interaction and which are overlooked
+* **Top searches** -- look for search terms with no results. These reveal gaps in the catalog: things developers expect to find but cannot
+* **Top TechDocs** -- documentation read counts show which pages deliver value and which are overlooked
 
 TIP: Adoption data accumulates over time. In a production environment, platform teams review these trends weekly to prioritise catalog improvements and identify underused platform capabilities.
 
