@@ -42,7 +42,7 @@ By the end of this module, you will be able to:
 :overlay-path: overlays/03-catalog-lightspeed-templates
 include::partial$skip-ahead.adoc[]
 
-== Exercise 1: Enable the Administration sidebar
+== Exercise 1: Access the Adoption Insights dashboard
 
 The Adoption Insights plugin is shipped with Red Hat Developer Hub and enabled by default. It collects portal usage events and stores them in the Developer Hub PostgreSQL database -- no additional infrastructure is needed. It tracks four categories of activity:
 
