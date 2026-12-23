@@ -137,7 +137,7 @@ The Scorecard plugin changes this. It aggregates quality metrics from platform t
 +
 [source,bash,role="execute",subs="attributes+"]
 ----
-oc get configmap backstage-dynamic-plugins-rhdh -n rhdh -o yaml | grep -A1 scorecard
+oc get configmap dynamic-plugins -n rhdh -o yaml | grep -A1 scorecard
 ----
 +
 You should see three `scorecard` entries each followed by `disabled: false`. If the ConfigMap has not updated yet, wait a few seconds and re-run the command.
